@@ -52,3 +52,24 @@ def test_next_report_confirms_or_contradicts():
     first, second = judged(), judged(statements=shifted, years=(2024, 2023))
     compare(first, second, 1e6)
     assert not any(v.accepted for (_, y), v in first.items() if y == 2023)
+
+
+def test_luck_is_not_a_witness():
+    from mizania.check.sums import _match
+
+    assert _match(100, [40, 60], [2], 0, False, False) == 2
+    assert _match(-20, [40, 60], [2], 0, False, False) == 0                  # 40 - 60: printed signs are respected
+    assert _match(-20.0 * 10, [400, 600], [2], 0, True, False) == 2          # an income statement prints costs without a sign
+    assert _match(500, [500, 70, 70], [3], 0, True, False) == 0              # 500 + 70 - 70 says nothing about 70
+
+
+def test_total_equity_never_adds_up_with_the_liabilities():
+    verdicts = judged(change=swap("balance", "Total stockholders' equity", (1625, 735)))
+    assert not verdicts["equity_total", 2023].accepted
+
+
+def test_columns_moved_by_a_year_are_noticed():
+    first = judged(years=(2023, 2022))
+    second = judged(years=(2024, 2023))                                      # same figures under other years
+    compare(first, second, 1e6)
+    assert not any(v.accepted for (_, y), v in first.items() if y == 2023)

@@ -61,3 +61,41 @@ model), and the page itself is misread (scan). Share of damaged figures that wou
 - **Questions.** The 50 FinanceBench questions of the "metrics-generated" kind are answered by a plan (a small program) executed by code. The
   plans are written from the text of the questions and committed before the answers are compared.
 - **Distress and forecasts.** The split in time is written in `configs/mizania.yaml` and committed before the last period is used.
+
+---
+
+# Second blind test
+
+Written after the first one, and committed with the corrected version before any of the new reports was opened.
+
+## Why
+
+The first test (`artifacts/evidence/first_test`, version `freeze-1`) found real defects: the cash flow statement of Microsoft and the balance
+sheet of American Water Works were never found, two rows were taken for another one, some costs kept the minus sign they are printed with, and
+19% of the figures with one wrong digit were still accepted. The program was corrected with the design **and** test companies in view.
+Whatever it now scores on them is not a blind result. Only reports that nobody has looked at can say if the corrections are real.
+
+## Data
+
+94 reports of 83 other companies, listed with their fingerprints in `data/reports.csv` (set `fresh`):
+
+- 27 reports of 16 companies: FedEx, Foot Locker, McDonald's, PayPal, Salesforce, Ulta Beauty, Alphabet, Freeport-McMoRan, International
+  Paper, Lam Research, Meta, Moderna, NVIDIA, Roper, Snap, Tesla;
+- 67 reports of software companies, fiscal year 2022. Their file names do not say which company it is, and some are annual brochures or a
+  20-F rather than a 10-K.
+
+They were downloaded and fingerprinted, not opened. No accounting rule, name or threshold was written with them in mind.
+
+## Measures
+
+The same as in the first test. The gold sample has 12 reports: the first 6 companies of each group in the order of the SHA-256 of
+"company + gold". Planted errors that change a figure by one unit of its last printed digit are counted apart: they are below the rounding of
+the reports themselves.
+
+## Expectations, written now
+
+1. The three statements are found in at least 95% of the reports.
+2. At least 90% of the figures read are accepted. Most of these companies have a single report here, so one witness is missing.
+3. At most 1% of the accepted figures of the gold sample are silent errors.
+4. At least 85% of the gold figures are read right and accepted.
+5. Fewer than 1 planted error in 50 is accepted, for each kind of damage, off-by-one apart.

@@ -15,7 +15,8 @@ TITLES = {
                r"etat(?:consolide)?delasituationfinanciere|situationfinancieresconsolidee",
     "income": r"statements?of(?:consolidated)?(?:comprehensive)?(?:loss)?(?:operations|income|earnings|netincome)|incomestatements?|"
               r"statements?ofconsolidated(?:operations|income|earnings)|compte(?:s)?deresultat|comptedeproduitsetcharges|resultatconsolide",
-    "cash_flow": r"statements?of(?:consolidated)?cashflows?|cashflows?statements?|tableaudes?flux|fluxdetresorerie|tableaudefinancement",
+    "cash_flow": r"statements?of(?:consolidated)?cashflows?|cashflows?statements?|cashflowsstatements?|"
+                 r"tableaudes?flux|fluxdetresorerie|tableaudefinancement",
 }
 CONTENT = {
     "balance": ("totalassets|totaldelactif|totalactif|totalgeneral", "totalcurrentliabilities|totalpassifscourants|passifcourant|passifcirculant",
@@ -24,11 +25,14 @@ CONTENT = {
     "income": ("netincome|netearnings|netloss|earningsincluding|resultatnet", "pershare|parshare|paraction",
                "incometax|impot", "revenue|netsales|sales|chiffredaffaires|produits",
                "interest|resultatfinancier|resultatoperationnel|resultatdexploitation"),
-    "cash_flow": ("operatingactivities|activiteoperationnelle|activitesoperationnelles|exploitation",
-                  "investingactivities|investissement", "financingactivities|financement",
+    "cash_flow": ("operatingactivities|cash(?:flows?)?(?:from|providedby|generatedby)operations|"
+                  r"activiteoperationnelle|activitesoperationnelles|exploitation",
+                  "investingactivities|cash.{0,20}(?:from|in|for)investing|investissement",
+                  "financingactivities|cash.{0,20}(?:from|in|for)financing|financement",
                   "depreciation|amortissement|amortization", "endof(?:year|period|fiscal|the)|cloture|atend|finde"),
 }
 OPENING = {"balance": r"totalassets|totalactif|totaldelactif", "income": CONTENT["income"][3], "cash_flow": CONTENT["cash_flow"][0]}
+COMPREHENSIVE = r"statements?of(?:consolidated)?(?:other)?comprehensive(?:income|loss|earnings)|resultatglobal"
 AVOID = r"parentcompanyonly|condensedfinancialinformation|scheduleiconden|proforma|selectedfinancialdata|percentageof|quarterly|unaudited"
 FIGURE = re.compile(r"\d{1,3}(?:[,.\u00a0\u202f ]\d{3})+|\(\d+\)|\b\d{2,}\b")
 
@@ -52,6 +56,8 @@ def score(statement: str, text: str) -> float:
         return 0.0
     figures = sum(1 for line in lines if FIGURE.search(line)) / len(lines)
     long_lines = sum(len(line) > 130 for line in lines) / len(lines)
+    if statement == "income":
+        figures -= bool(re.search(COMPREHENSIVE, top)) + (not re.search(CONTENT["income"][3], whole))       # other statement, same words
     title = bool(re.search(TITLES[statement], top)) or any(
         len(line) < 70 and re.fullmatch(rf"(?:consolidated|etat)?(?:{TITLES[statement]})(?:consolidee?s?)?", squash(line)) for line in lines)
     return 3 * title + hits + 3 * figures - 6 * long_lines - 3 * bool(re.search(AVOID, top)) - (0.5 if "pro forma" in text.lower() else 0)
@@ -60,7 +66,7 @@ def score(statement: str, text: str) -> float:
 def promising(raw: str) -> bool:
     """Cheap test on unordered text, to avoid reading the position of every letter of every page."""
     whole = squash(raw)
-    return any(sum(bool(re.search(p, whole)) for p in CONTENT[s]) >= 3 for s in STATEMENTS)
+    return any(sum(bool(re.search(p, whole)) for p in CONTENT[s]) >= (2 if re.search(TITLES[s], whole) else 3) for s in STATEMENTS)
 
 
 def locate(texts: dict[int, str]) -> dict[str, Found]:
@@ -71,10 +77,13 @@ def locate(texts: dict[int, str]) -> dict[str, Found]:
     """
     candidates = {}
     for statement in STATEMENTS:
-        ranked = sorted(((score(statement, t), n) for n, t in texts.items()), key=lambda x: (-round(x[0], 2), x[1]))
+        ranked = sorted(((_score_with_next(statement, n, texts), n) for n in texts), key=lambda x: (-round(x[0], 2), x[1]))
         good = [x for x in ranked if x[0] >= 6][:5]
         candidates[statement] = good or [(0.0, None)]
-    best = max(product(*candidates.values()), key=_trio)
+    trios = sorted(product(*candidates.values()), key=_trio, reverse=True)
+    limit = _trio(trios[0])[0] - 1.5                                 # a report can also hold the statements of a joint venture, further on
+    best = min((t for t in trios if _trio(t)[0] >= limit and all(p for _, p in t) == all(p for _, p in trios[0])),
+               key=lambda t: (min((p for _, p in t if p), default=0), -_trio(t)[0]))
     found = {}
     for statement, (value, page) in zip(STATEMENTS, best, strict=True):
         if page is None:
@@ -88,6 +97,16 @@ def locate(texts: dict[int, str]) -> dict[str, Found]:
             pages.insert(0, page - 1)
         found[statement] = Found(statement, tuple(pages), round(value, 2))
     return found
+
+
+def _score_with_next(statement: str, page: int, texts: dict[int, str]) -> float:
+    """Assets on one page, liabilities on the next, with the same title: together they make one balance sheet."""
+    alone = score(statement, texts[page])
+    after = texts.get(page + 1, "")
+    if alone or statement != "balance" or not re.search(r"totalassets|totalactif", squash(texts[page])):
+        return alone
+    heads = [re.search(TITLES[statement], squash("".join(t.splitlines(keepends=True)[:14]))) for t in (texts[page], after)]
+    return score(statement, texts[page] + "\n" + after) if all(heads) else 0.0
 
 
 def _trio(trio) -> tuple[float, int]:
@@ -106,9 +125,9 @@ def statements(document: Document) -> dict[str, Found]:
 
 
 CLOSING = {
-    "balance": CONTENT["balance"][4],
+    "balance": r"^total(?:liabilities|capitali[sz]ation).{0,60}(?:equity|deficit|investment|liabilities)|^total(?:du)?passif|^totalcapitauxpropreset",
     "income": r"pershare|paraction|netincome|netearnings|resultatnet",
-    "cash_flow": r"^(?:total)?(?:cash|balance).{0,90}(?:endof|attheend|december31|end$)|^endingcash|^tresorerie.{0,60}(?:cloture|finde)",
+    "cash_flow": r"^(?:total)?(?:cash|balance).{0,90}(?:endof|attheend|december31|end$|ending$)|^endingcash|^tresorerie.{0,60}(?:cloture|finde)",
 }
 
 
@@ -120,6 +139,6 @@ def _runs_over(statement: str, first: str, second: str) -> bool:
 
 
 def _closes(statement: str, text: str) -> bool:
-    if statement != "cash_flow":
+    if statement == "income":
         return bool(re.search(CLOSING[statement], squash(text)))
     return any(FIGURE.search(line) and re.search(CLOSING[statement], re.sub(r"\d+$", "", squash(line))) for line in text.splitlines())

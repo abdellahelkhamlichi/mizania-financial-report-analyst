@@ -116,16 +116,15 @@ def _company(job) -> list[dict]:
                     continue                                          # the sign of a cost is not kept: nothing was damaged
                 alone = hurt.judged()
                 first = alone[name, year].accepted
-                unit = max(hurt.units.values())
                 if i:
-                    before = items[i - 1][1].judged()
-                    compare(before, alone, unit)
+                    compare(items[i - 1][1].judged(), alone, max(items[i - 1][1].grain, reading.grain))
                 if i + 1 < len(items):
-                    after = items[i + 1][1].judged()
-                    compare(alone, after, unit)
+                    compare(alone, items[i + 1][1].judged(), max(items[i + 1][1].grain, reading.grain))
                 out.append({"company": company, "document": document, "kind": kind, "field": name, "true": clean[name, year].fact.value,
                             "wrong": now, "accepted_alone": first, "accepted": alone[name, year].accepted,
-                            "size": abs(now / clean[name, year].fact.value - 1), "witnesses": " | ".join(alone[name, year].witnesses)})
+                            "size": abs(now / clean[name, year].fact.value - 1),
+                            "off_by_one": abs(now - clean[name, year].fact.value) < 1.01 * reading.grain,
+                            "witnesses": " | ".join(alone[name, year].witnesses)})
     return out
 
 

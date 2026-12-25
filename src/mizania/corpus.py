@@ -42,8 +42,8 @@ def judged(group: str, readings: dict, between_reports: bool = True) -> tuple[pd
         verdicts = {r["document"]: readings[r["document"]][1].judged() for r in good}
         if between_reports:
             for a, b in zip(good, good[1:], strict=False):
-                unit = max((u for r in (a, b) for u in readings[r["document"]][1].units.values()), default=1.0)
-                compare(verdicts[a["document"]], verdicts[b["document"]], unit)
+                grain = max(readings[r["document"]][1].grain for r in (a, b))
+                compare(verdicts[a["document"]], verdicts[b["document"]], grain)
         for r in items:
             length, reading = readings[r["document"]]
             if isinstance(reading, Exception):

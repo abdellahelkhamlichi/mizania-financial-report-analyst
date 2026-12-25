@@ -3,8 +3,13 @@ sources:
   financebench:          # annual reports, questions, and the published answers of GPT-4, Claude 2 and Llama 2
     commit: cc39aeb4afdf33909ee1412188bf89035950c2eb
     base_url: https://raw.githubusercontent.com/patronus-ai/financebench
+  gtm:                   # large companies, fiscal years 2022 to 2024
+    commit: ec87c87a55e4637ea105c406e02980cb0cfb8db9
+    base_url: https://media.githubusercontent.com/media/rydelopez/gtm-diligence-assistant
+  kite:                  # 67 software companies, fiscal year 2022
+    commit: 85e71ad63db9ea410eccbb0158f94e7d72462b99
+    base_url: https://media.githubusercontent.com/media/D-Star-AI/KITE
 checks:
-  rounding: 0.0006       # relative gap accepted between two amounts that should be equal
   jump: 20               # a figure more than 20 times larger or smaller than the year before is sent to a person
 split:                   # companies sorted by the SHA-256 of their name, first half for the design
   design: [Best Buy, AMD, eBay, MGM Resorts, Block, Corning, PG&E Corporation, General Mills, Walmart, Activision Blizzard, Amazon, 3M, Amcor,

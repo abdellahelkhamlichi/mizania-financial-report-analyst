@@ -24,6 +24,8 @@ class Field:
     reject: re.Pattern | None
     pick: str
     outflow: bool
+    after: re.Pattern | None = None         # prefer a row standing below this one
+    before: re.Pattern | None = None        # prefer a row standing above this one
 
 
 @lru_cache
@@ -34,7 +36,8 @@ def fields() -> dict[str, Field]:
         for name, spec in items.items():
             reject = spec.get("not")
             out[name] = Field(name, statement, spec["names"], tuple(re.compile(p) for p in spec["patterns"]),
-                              re.compile(reject) if reject else None, spec.get("pick", "first"), spec.get("sign") == "outflow")
+                              re.compile(reject) if reject else None, spec.get("pick", "first"), spec.get("sign") == "outflow",
+                              *(re.compile(spec[k]) if k in spec else None for k in ("after", "before")))
     return out
 
 

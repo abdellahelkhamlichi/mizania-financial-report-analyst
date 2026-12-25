@@ -43,26 +43,38 @@ class Table:
     rows: list[Row]
 
 
-def _year_words(line) -> list[tuple[int, float]]:
-    """Years of a heading and the middle of the word that carries each."""
+def _year_words(line, line_above=()) -> list[tuple[int, float]]:
+    """Fiscal years of a heading and the middle of the word that carries each. A year that ends on January 3, 2016 is fiscal year 2015."""
+    early = [_middle(a) for text in (line, line_above) for a, b in zip(text, text[1:], strict=False)
+             if a.text.lower().startswith("jan") and re.fullmatch(r"0?\d,?", b.text)]
     out = []
     for word in line:
         match = YEAR.search(word.text) or SHORT_YEAR.search(word.text)
         if match and len(word.text) <= 12:
             value = int(match.group(1))
-            out.append((value if value > 100 else 2000 + value, (word.x0 + word.x1) / 2))
+            value += 0 if value > 100 else 2000
+            out.append((value - any(-15 < _middle(word) - x < 65 for x in early), _middle(word)))
     return out
+
+
+def _middle(word: Word) -> float:
+    return (word.x0 + word.x1) / 2
 
 
 def find_years(page: Page, expected: int | None = None, french: bool = False) -> list[tuple[int, float]]:
     """The heading line that names the periods: two to four different years, standing above the columns of figures."""
     best: list[tuple[int, float]] = []
     most = 0
-    for line in page.lines[: max(18, len(page.lines) // 2)]:
-        years = _year_words(line)
+    for k, line in enumerate(page.lines[: max(18, len(page.lines) // 2)]):
+        years = _year_words(line, page.lines[k - 1] if k else ())
         distinct = {y for y, _ in years}
-        if not 2 <= len(distinct) <= 4 or len(distinct) != len(years):
+        if not 2 <= len(distinct) <= 4 or len(years) > 5:
             continue
+        seen: set[int] = set()
+        for k, (year, x) in enumerate(years):                        # 2013, 2013, 2013: broken years. Only the first column keeps its name
+            if year in seen:
+                years[k] = (-k, x)
+            seen.add(year)
         if max(distinct) - min(distinct) > 4 or (expected and not expected - 1 <= max(distinct) <= expected + 1):
             continue
         left = min(x for _, x in years)
@@ -117,15 +129,17 @@ def read_table(pages: list[Page], expected: int | None = None, french: bool = Fa
     unit = None
     for page in pages:
         header = find_years(page, expected, french)
-        if header:
-            years = header
+        if header and (not years or _figures_under(page, header, french) > _figures_under(page, years, french)):
+            years = header                                           # otherwise the columns of the page before go on
         if unit is None:
             unit = scale("\n".join(" ".join(w.text for w in line) for line in page.lines[:22]))
         if not years:
             continue
         rows += _read_rows(page, years, french)
     _name_blank_totals(rows)
-    return Table([y for y, _ in years], unit, rows)
+    for row in rows:
+        row.cells = {y: c for y, c in row.cells.items() if y > 0}
+    return Table([y for y, _ in years if y > 0], unit, [r for r in rows if r.cells])
 
 
 def _name_blank_totals(rows: list[Row]) -> None:

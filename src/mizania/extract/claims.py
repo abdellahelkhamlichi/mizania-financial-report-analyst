@@ -13,7 +13,7 @@ from mizania.config import ROOT, fields
 from mizania.documents.numbers import parse
 from mizania.documents.pages import squash
 from mizania.documents.table import Table
-from mizania.extract.facts import Fact, _matches, box_of
+from mizania.extract.facts import Fact, box_of, matches
 from mizania.llm.client import Model, read_json
 
 SCHEMA = {
@@ -68,7 +68,7 @@ def _look_up(statement: str, claim: dict, table: Table, unit: float, french: boo
     for row in rows:
         cell = row.cells.get(year)
         if cell is not None and cell.value == value:
-            if not any(_matches(spec, p, row) for p in spec.patterns):
+            if not any(matches(spec, p, row) for p in spec.patterns):
                 return "the row is not known to mean this field", None
             amount = abs(value * unit) if spec.outflow and name != "income_tax" else value * unit
             return "", Fact(name, year, amount, cell.text, row.page, row.label, box_of(cell), "model")

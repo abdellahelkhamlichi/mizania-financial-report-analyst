@@ -43,3 +43,32 @@ def test_french_report():
 def test_a_file_without_statements_gives_nothing():
     reading = read(Document(report({"income": ("OUR HISTORY", EN["income"][1][:2])})), 2023)
     assert reading.facts == [] and len(reading.notes) == 4
+
+
+def test_a_year_that_ends_in_early_january_belongs_to_the_year_before():
+    from mizania.documents.pages import Page, Word
+    from mizania.documents.table import find_years
+
+    def line(y, *items):
+        return tuple(Word(t, x, y, x + 6 * len(t), y + 9) for t, x in items)
+
+    rows = [line(100 + 12 * k, ("Line", 40), (f"{k + 1},500", 390), (f"{k + 2},700", 490)) for k in range(6)]
+    page = Page(1, 595, 842, (line(60, ("January", 370), ("3,", 415), ("December", 470), ("28,", 522)), line(72, ("2016", 395), ("2014", 495)), *rows))
+    assert [y for y, _ in find_years(page, 2015)] == [2015, 2014]
+
+
+def test_the_tax_is_stored_as_a_cost_whatever_its_parentheses_mean():
+    costs = ("Cost of sales", "Interest expense", "Provision for income taxes")
+    signed = {**EN, "income": (EN["income"][0], [(x, tuple(-n for n in v) if x in costs else v) for x, v in EN["income"][1]])}
+    facts = {(f.field, f.year): f.value for f in read(Document(report(signed)), 2023).facts}
+    assert facts["income_tax", 2023] == 70e6 and facts["cost_of_revenue", 2023] == 1500e6
+    gain = {**EN, "income": (EN["income"][0], [(x, {"Income before income taxes": (-270, 207), "Provision for income taxes": (-70, 52),
+                                                    "Net income": (-200, 155)}.get(x, v)) for x, v in EN["income"][1]])}
+    assert {(f.field, f.year): f.value for f in read(Document(report(gain)), 2023).facts}["income_tax", 2023] == -70e6
+
+
+def test_the_net_amount_is_read_not_the_gross_one():
+    rows = [("Accounts receivable", (330, 300)), ("Less Allowance for credit losses", (20, 20)), *EN["balance"][1][2:]]
+    statements = {**EN, "balance": (EN["balance"][0], [EN["balance"][1][1], *rows])}
+    facts = {(f.field, f.year): f.value for f in read(Document(report(statements)), 2023).facts}
+    assert facts["receivables", 2023] == 310e6

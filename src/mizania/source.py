@@ -7,12 +7,13 @@ import hashlib
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import quote
 
 from mizania.config import RAW, ROOT, settings
 
 
 def reports(group: str | None = None) -> list[dict]:
-    """The 252 annual reports of the study: company, year, document, set, bytes, sha256."""
+    """The 346 annual reports of the study: company, year, document, set (design, test, fresh), source, path, bytes, sha256."""
     with open(ROOT / "data" / "reports.csv") as f:
         rows = [r | {"year": int(r["year"]), "bytes": int(r["bytes"])} for r in csv.DictReader(f)]
     return [r for r in rows if group in (None, r["set"])]
@@ -36,10 +37,14 @@ def _get(url: str, target: Path, sha: str | None = None) -> Path:
 
 
 def fetch_reports(group: str | None = None) -> None:
-    source = settings()["sources"]["financebench"]
-    base = f"{source['base_url']}/{source['commit']}/pdfs"
-    with ThreadPoolExecutor(8) as pool:
-        list(pool.map(lambda r: _get(f"{base}/{r['document']}.pdf", pdf_path(r["document"]), r["sha256"]), reports(group)))
+    sources = settings()["sources"]
+
+    def one(r: dict) -> Path:
+        source = sources[r["source"]]
+        return _get(f"{source['base_url']}/{source['commit']}/{quote(r['path'])}", pdf_path(r["document"]), r["sha256"])
+
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(one, reports(group)))
 
 
 def fetch(name: str) -> dict[str, Path]:

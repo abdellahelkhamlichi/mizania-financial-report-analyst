@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass, field
 
-from mizania.check.decide import Verdict, judge
+from mizania.check.decide import Verdict, grain_of, judge
 from mizania.documents.locate import Found, statements
 from mizania.documents.pages import Document, Page
 from mizania.documents.table import Table, read_table
@@ -20,6 +20,10 @@ class Reading:
     facts: list[Fact]
     pages: dict[int, Page]
     notes: list[str] = field(default_factory=list)
+
+    @property
+    def grain(self) -> float:
+        return grain_of(self.facts, self.units)
 
     def judged(self) -> dict[tuple[str, int], Verdict]:
         return judge(self.facts, self.tables, self.units, any(t.unit for t in self.tables.values()))
