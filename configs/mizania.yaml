@@ -1,0 +1,13 @@
+# Every threshold lives here. Fixed before the test companies were opened (docs/protocol.md).
+sources:
+  financebench:          # annual reports, questions, and the published answers of GPT-4, Claude 2 and Llama 2
+    commit: cc39aeb4afdf33909ee1412188bf89035950c2eb
+    base_url: https://raw.githubusercontent.com/patronus-ai/financebench
+checks:
+  rounding: 0.0006       # relative gap accepted between two amounts that should be equal
+  jump: 20               # a figure more than 20 times larger or smaller than the year before is sent to a person
+split:                   # companies sorted by the SHA-256 of their name, first half for the design
+  design: [Best Buy, AMD, eBay, MGM Resorts, Block, Corning, PG&E Corporation, General Mills, Walmart, Activision Blizzard, Amazon, 3M, Amcor,
+           PepsiCo, Adobe, Coca-Cola]
+  test: [Boeing, Lockheed Martin, Kraft Heinz, CVS Health, Pfizer, Intel, Verizon, Costco, Johnson & Johnson, American Water Works, Microsoft,
+         Nike, Oracle, Netflix, Apple, AES Corporation]

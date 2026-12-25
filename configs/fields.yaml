@@ -1,0 +1,225 @@
+# What is read in each statement. Patterns are tried in order on the label without spaces, accents or punctuation.
+# `not` rejects a label. `pick` says which row to keep when several match: first (default) or last. `sign`: outflow = stored positive.
+income:
+  revenue:
+    names: {en: Revenue, fr: Chiffre d'affaires}
+    patterns:
+      - ^total(net)?(operating)?(revenues?|sales)(net)?$|^total(net)?(revenues?|sales)andotherincome$|^revenuesandotherincometotal$
+      - ^(net|consolidated)?(operating)?(revenues?|sales)(net)?(ofexcisetaxes)?$|^netsalesandrevenues?$|^salestocustomers$|^salesandotheroperatingrevenues?$
+      - ^chiffredaffaires(consolide|net|ht|horstaxes)?$|^produitsdesactivitesordinaires$|^revenus$|^produitsdexploitation$
+  cost_of_revenue:
+    names: {en: Cost of revenue, fr: Coût des ventes}
+    patterns:
+      - ^totalcosts?of(revenues?|netrevenues?|sales|goodssold|productsandservices)$
+      - ^costs?of(goodssold|sales|revenues?|netrevenues?|productssold|productsold|merchandisesold|goodsandservicessold|productsandservicessold|services|merchandise)(exclusive.*|excluding.*|including.*)?$
+      - ^coutdesventes$|^coutdesproduitsvendus$
+  gross_profit:
+    names: {en: Gross profit, fr: Marge brute}
+    patterns: ["^gross(profit|margin)(loss)?$", "^margebrute$"]
+  research:
+    names: {en: Research and development, fr: Recherche et développement}
+    patterns: ["^(total)?research(and)?(development|anddevelopment)?.*$|^productdevelopment$|^technologyand(content|development|infrastructure)$"]
+    not: amortization|inprocess|tax
+  sga:
+    names: {en: "Selling, general and administrative", fr: Frais commerciaux et administratifs}
+    patterns: ["^(operating)?(selling|marketing)(informational|marketing)?(general)?(and)?(general)?(and)?administrative(expenses?)?.*$|^sellinggeneralandadministrative.*$"]
+  operating_income:
+    names: {en: Operating income, fr: Résultat d'exploitation}
+    patterns:
+      - ^(total|consolidated)?operating(income|profit|earnings|loss|incomeloss|lossincome|profitloss|earningsloss)$|^(income|earnings|loss|incomeloss|earningsloss|lossincome|earnings|lossearnings)fromoperations$
+      - ^resultat(operationnel|dexploitation)$|^resultatdesactivitesoperationnelles$
+      - ^resultat(operationnel|dexploitation).*$
+    not: segment|before
+  interest_expense:
+    names: {en: Interest expense, fr: Charges d'intérêts}
+    sign: outflow
+    patterns:
+      - ^(total)?interestexpense(s)?(net)?(ofamountscapitalized|ofcapitalizedinterest|andother.*|onlongtermdebt|loss|exclud.*)?$|^interestanddebtexpense(net)?$|^interestanddebtexpense$|^interestchargesnet$|^interestnet$
+      - ^interestandrelatedcharges$|^interestexpenseandother.*$
+      - ^chargesdinterets?$|^coutdelendettementfinanciernet$|^chargesfinancieres$|^interetssuremprunts$|^coutdelendettementnet$
+  pretax_income:
+    names: {en: Income before taxes, fr: Résultat avant impôts}
+    patterns:
+      - ^(consolidated)?(income|earnings|loss|incomeloss|earningsloss|lossincome|lossearnings|lossprofit)(fromcontinuingoperations)?before(provisionfor|benefitfrom|benefitprovisionfor|provisionbenefitfor|provision)?(incometax|incometaxes|taxes|taxesonincome|incometaxexpense|incometaxprovision|taxonincome)(expense|provision|benefit)?.*$
+      - ^(income|earnings|loss).*before.*tax.*$
+      - ^resultatavantimpots?.*$|^resultatcourantavantimpots?.*$|^resultatdesentreprisesintegreesavantimpots?$
+    not: interestand|unconsolidatedaffiliatesonly
+  income_tax:
+    names: {en: Income tax, fr: Impôts sur les résultats}
+    sign: outflow
+    patterns:
+      - ^(total)?(net)?(benefit|provision|provisionbenefit|benefitprovision|expense|expensebenefit|benefitexpense)?(for|from|onincome|related to)?(incometax|incometaxes|taxes|taxesonincome)(expense|provision|benefit|provisionbenefit|benefitprovision|expensebenefit|benefitexpense|expenseand.*)?$
+      - ^(benefit|provision|provisionbenefit|benefitprovision|less|deduct).*(incometax|taxes).*$
+      - ^impots?(surlesresultats?|surlesbenefices|surlasociete|exigiblesetdifferes)?$|^chargedimpot.*$|^impotsurlesresultats.*$
+    not: before|after|netof|deferred|payable
+  net_income_total:
+    names: {en: Net income including minority interests, fr: Résultat net de l'ensemble}
+    patterns:
+      - ^consolidatednet(income|earnings|loss|incomeloss)$|^net(income|earnings|loss|incomeloss|earningsloss|lossincome).*including.*$|^net(income|earnings|loss|incomeloss|earningsloss)(beforeallocationto.*|beforenoncontrolling.*)$
+      - ^net(income|earnings|loss|incomeloss|earningsloss|lossincome|lossearnings)$
+      - ^resultatnet(consolide|delensembleconsolide|delexercice|delaperiode|delensemble)?$
+    not: pershare|attributabletonon
+  net_income:
+    names: {en: Net income of shareholders, fr: Résultat net part du groupe}
+    patterns:
+      - ^net(income|earnings|loss|incomeloss|earningsloss|lossincome).*(attributable|available|applicable)to(?!non|redeem|minorit).*$|^consolidatednetincome.*attributableto(?!non).*$|^(income|earnings)availableforcommonshareholders$
+      - ^net(income|earnings|loss|incomeloss|earningsloss|lossincome|lossearnings)$|^consolidatednetincome$
+      - ^resultatnet.*partd[ue]groupe.*$|^partdugroupe$
+      - ^resultatnet(consolide|delexercice)?$
+    not: pershare|noncontrolling|minorit|discontinued|percommon|basic|diluted|continuing
+balance:
+  cash:
+    names: {en: Cash and cash equivalents, fr: Trésorerie}
+    patterns:
+      - ^cashand(cash)?equivalents(atcarryingvalue)?.*$|^cash$|^cashandcashinvestments$
+      - ^tresorerieetequivalents?(de)?tresorerie$|^tresorerie(actif|etequivalents.*)?$|^disponibilites$
+    not: total|shortterm|heldby
+  short_term_investments:
+    names: {en: Short-term investments, fr: Titres de placement}
+    patterns: ["^(shortterm|current|temporary)(investments?|marketablesecurities)(atfairvalue)?.*$|^marketablesecurities(current)?$|^investmentsinshorttermdebtsecurities$|^titres(etvaleurs)?deplacement$"]
+    not: total|borrowings|cash
+  receivables:
+    names: {en: Receivables, fr: Créances clients}
+    patterns:
+      - ^(trade|customer|accounts|net)?(trade)?(accounts)?(andnotes|andother|andvendor|andunbilled)?(notes)?receivables?(net|less.*|trade.*|andother|andcontractassets)?.*$
+      - ^clients(etcomptesrattaches)?.*$|^creancesclients.*$|^creancesdelactifcirculant$|^clientsetautresdebiteurs$
+    not: tax|total|loans|settlement|longterm|related|noncurrent
+  inventories:
+    names: {en: Inventories, fr: Stocks}
+    patterns: ["^total(merchandise)?inventor(y|ies)$", "^(merchandise)?inventor(y|ies)(net)?(of.*|trade.*|at.*|note.*)?$|^stocks(etencours)?$"]
+  current_assets:
+    names: {en: Current assets, fr: Actif courant}
+    patterns: ["^totalcurrentassets$", "^total(de)?(l)?actifs?(s)?courants?$|^actifs?courants?$|^totalactifcirculant.*$|^actifcirculant.*$"]
+  ppe_net:
+    names: {en: "Property, plant and equipment, net", fr: Immobilisations corporelles}
+    patterns:
+      - ^(net|total)?(property|land|propertybuildings|landbuildings|propertybuildingsand)(plants?)?(and)?(buildings)?(and)?(equipment|software)?.*net.*$|^net(property|land|utility).*$|^property.*net$|^totalproperty.*net$|^totalutilityplantnet$
+      - ^propertyplantandequipment$|^propertyandequipment$|^landbuildingsandequipment$
+      - ^immobilisationscorporelles(nettes)?$
+    not: under|gross|atcost|lease
+  goodwill:
+    names: {en: Goodwill, fr: Goodwill}
+    patterns: ["^goodwill(net)?.*$|^ecartsdacquisition$"]
+    not: other|total|intangible
+  total_assets:
+    names: {en: Total assets, fr: Total actif}
+    patterns: ["^totalassets$", "^total(de)?l?actif$|^totalgeneral(actif)?$|^totalbilan$|^totaldelactif$"]
+  payables:
+    names: {en: Accounts payable, fr: Dettes fournisseurs}
+    patterns: ["^(trade)?(accounts|trade)payables?(trade.*|net)?$|^accountspayable.*$|^accountsand.*payable$", "^fournisseurs(etcomptesrattaches)?.*$|^dettesfournisseurs.*$|^dettescommerciales.*$"]
+    not: incometax|related
+  current_liabilities:
+    names: {en: Current liabilities, fr: Passif courant}
+    patterns: ["^totalcurrentliabilities$", "^total(des)?passifs?courants?$|^passifs?courants?$|^passifcirculant.*$|^totalpassifcirculant.*$"]
+  long_term_debt:
+    names: {en: Long-term debt, fr: Dettes financières non courantes}
+    patterns:
+      - ^(total)?longterm(debt|borrowings)(net|andcapitalleaseobligations.*|andfinancelease.*|excluding.*|less.*|obligations|noncurrent|note.*|andother.*|nonrecourse)?.*$|^notespayableandotherborrowingsnoncurrent$|^nonrecoursedebtnoncurrent$
+      - ^debt(net)?$|^debtandcapitalleaseobligations$
+      - ^(empruntset)?(autres)?(dettes|passifs)financieres?(noncourants?|noncourantes|along.*)$|^dettesdefinancement$|^emprunts.*(noncourants?|along.*)$
+    not: financierescourantes|current(?!portion)(?!maturities)|duewithin|^currentportion|interest|classifiedascurrent|currentportionof
+  total_liabilities:
+    names: {en: Total liabilities, fr: Total des dettes}
+    patterns: ["^totalliabilities$", "^total(des)?(dettes|passifs)$"]
+  retained_earnings:
+    names: {en: Retained earnings, fr: Réserves et résultats accumulés}
+    patterns:
+      - ^retained(earnings|deficit)(accumulateddeficit|deficit|loss)?.*$|^(reinvested|accumulated)(earnings|deficit)$|^earningsreinvested(inthebusiness)?$|^accumulated(deficit|earnings)(retainedearnings)?.*$|^accumulateddeficitretained.*$
+      - ^reserves(consolidees)?$|^autresreserves$|^resultatsaccumules$
+    not: comprehensive
+  equity_parent:
+    names: {en: Shareholders' equity, fr: Capitaux propres part du groupe}
+    patterns:
+      - ^total(?!liabilities).*(stockholders|shareholders|shareowners|shareowner|commonshareholders|commonstockholders|stockholder|shareholder|companyshareholders)(equity|deficit|investment|equitydeficit|deficitequity).*$|^equityattributabletoshareownersof.*$|^stockholdersequity$
+      - ^capitauxpropres(partd[ue]groupe|attribuables.*|partgroupe)$|^capitauxpropresdugroupe$
+    not: liabilities|andnoncontrolling|including
+  noncontrolling:
+    names: {en: Noncontrolling interests, fr: Intérêts minoritaires}
+    patterns: ["^(total)?(equityattributableto)?(nonredeemable)?noncontrollinginterests?(insubsidiar.*|inconsolidated.*)?$", "^interetsminoritaires$|^participationsnedonnantpaslecontrole$|^(partdes)?interetsne(donnant|conferant)pas(droitau|le)?controle$"]
+    not: redeemable
+  mezzanine:
+    names: {en: Redeemable interests, fr: Instruments remboursables}
+    patterns: ["^redeemable.*$|^convertiblepreferredstock.*$|^temporaryequity.*$|^mezzanine.*$"]
+  equity_total:
+    names: {en: Total equity, fr: Capitaux propres}
+    patterns:
+      - ^totalequity(deficit)?$|^totaldeficit$|^totalpermanentequity$
+      - ^total(stockholders|shareholders|shareowners|companyshareholders)(equity|investment|deficit|equitydeficit).*$|^total(stockholders|shareholders).*equity$
+      - ^capitauxpropresdelensemble(consolide)?$|^total(des)?capitauxpropres(delensemble.*|consolides)?$|^capitauxpropres$
+    not: liabilities|attributable
+  liabilities_and_equity:
+    names: {en: Liabilities and equity, fr: Total passif}
+    patterns: ["^totalliabilities.*(equity|deficit|investment).*$|^totalcapitalizationandliabilities$|^totalliabilitiesand.*$", "^totalpassifsetcapitauxpropres$|^totalpassifetcapitauxpropres$|^total(des)?capitauxpropresetpassifs?$", "^total(du)?passif$"]
+cash_flow:
+  net_income_cash_flow:
+    names: {en: Net income (cash flow statement), fr: Résultat net (tableau de flux)}
+    patterns:
+      - ^(consolidated)?net(income|earnings|loss|incomeloss|earningsloss|lossincome|lossearnings)(including.*)?$|^consolidatednet.*$
+      - ^resultatnet.*$
+    not: pershare|adjust|discontinued|continuing
+  depreciation:
+    names: {en: Depreciation and amortization, fr: Dotations aux amortissements}
+    patterns:
+      - ^(total)?depreciation(and)?(amortization|depletion)?(and)?(amortization|other|decommissioning)?.*$|^amortizationanddepreciation$|^depreciationamortization.*$
+      - ^dotations?.*amortissements?.*$|^amortissements?.*$
+    not: accumulated|debt|discount|intangibleassetsonly
+  amortization:
+    names: {en: Amortization of intangible assets, fr: Amortissement des actifs incorporels}
+    patterns: ["^amortization(and.*)?(of)?(purchased|acquired|acquisitionrelated|definitelived|finitelived|other|acquisition)?.*intangible.*$", "^dotations.*incorporel.*$"]
+    not: depreciation|debt|discount
+  stock_compensation:
+    names: {en: Stock-based compensation, fr: Paiements en actions}
+    patterns: ["^(stock|share|equity)based(compensation|payment|award)?.*$|^stockcompensation.*$|^sharebasedcompensation.*$"]
+    not: excess|taxbenefit|payments|withh
+  operating_cash_flow:
+    names: {en: Cash from operating activities, fr: Flux d'exploitation}
+    patterns:
+      - ^(net|total)?(cash|cashflows?)?(provided|used|generated|from|flows?)?.*(by|in|from|for)?.*operatingactivities$
+      - ^(total)?flux(nets?)?(detresorerie)?.*(operationnel|exploitation).*$
+    not: avantimpot|investissement|financement|^cashflows(from)?operatingactivities$|^operatingactivities$|adjustments|before|discontinued|^cashprovidedbyoperatingactivitiesof|reconcile|continuing
+    pick: last
+  capex:
+    names: {en: Capital expenditure, fr: Investissements corporels}
+    sign: outflow
+    patterns:
+      - ^(capitalexpenditures?|capitalspending)(net)?.*$|^(purchases?|acquisitions?|additions?|payments?|paymentsforthepurchase|paymentstoacquire|investments?|expenditures?)(of|to|for|in)?(the)?(property|land|plant|propertyandequipment|propertyplant|properties|buildings).*$|^additionstoproperty.*$
+      - ^acquisitions?dimmobilisations.*$|^investissements(corporels.*|surimmobilisations.*)?$|^decaissements.*immobilisations.*$
+    not: accrued|unpaid|^noncash|proceeds|(?<!construction)payable|sales?of|disallowed|liabilities|insurance|includedin
+  investing_cash_flow:
+    names: {en: Cash from investing activities, fr: Flux d'investissement}
+    patterns:
+      - ^(net|total)?.*(cash|flows?).*investingactivities$
+      - ^(total)?flux.*investissements?.*$
+    not: ^cashflows(from)?investingactivities$|^investingactivities$|discontinued|continuing|noncash
+    pick: last
+  dividends:
+    names: {en: Dividends paid, fr: Dividendes versés}
+    sign: outflow
+    patterns: ["^(cash|payments?of|payment|common|regular)?(cash|common|stock)?dividends?(and.*)?(paid|payments?)?(to|on)?.*$|^dividendsandequivalentspaid$|^paymentofdividends.*$|^paymentsofdividends.*$", "^dividendes.*$"]
+    not: noncontrolling|recus?$|recusd|received|declared|from|per|reinvest|minorit|noncash|subsidiary|payable
+  financing_cash_flow:
+    names: {en: Cash from financing activities, fr: Flux de financement}
+    patterns:
+      - ^(net|total)?.*(cash|flows?).*financingactivities$
+      - ^(total)?flux.*financement.*$
+    not: ^cashflows(from)?financingactivities$|^financingactivities$|discontinued|continuing|noncash
+    pick: last
+  fx_effect:
+    names: {en: Exchange rate effect, fr: Effet de change}
+    patterns: ["^(net)?(effects?|impact)of.*(currency|currencies|exchange).*$|^(foreign)?(currency|exchange).*(effect|rate).*cash.*$|^exchangerateeffect.*$", "^(effet|incidence|impact|variation).*(change|conversion|devises|cours).*$"]
+    not: operating|receivable|assetsandliabilities|besoin
+  net_change_cash:
+    names: {en: Change in cash, fr: Variation de trésorerie}
+    patterns:
+      - ^(net)?(increase|decrease|change|increasedecrease|decreaseincrease|changes)(in|of)?.*cash.*$|^(total)?(increase|decrease|increasedecrease|decreaseincrease)incash.*$
+      - ^net(increase|decrease|increasedecrease|decreaseincrease)(for|during)the(year|period)$
+      - ^variation.*tresorerie.*$|^totaldesfluxdetresorerie.*$
+    not: effect|operating|heldforsale|assetsof|discontinued|^(net)?(increases?|decreases?|changes?)+inrestricted|bookoverdraft
+  cash_begin:
+    names: {en: Cash at start of year, fr: Trésorerie d'ouverture}
+    patterns: ["^(total)?(cash|balance|cashcash).*(beginning|startof|begin|january1$).*$|^beginningcash.*$|^balancebeginningofperiod$", "^tresorerie.*(ouverture|debut).*$"]
+  cash_end:
+    names: {en: Cash at end of year, fr: Trésorerie de clôture}
+    patterns: ["^(total)?(cash|balance|cashcash).*(endof(the)?(year|period|fiscal)|attheend|yearend|end$|december31$).*$|^endingcash.*$|^balanceendofperiod$", "^tresorerie.*(cloture|finde|fin).*$"]
+    not: beginning|depend|(?<!excluding)heldforsale|flowsfrom|continuing|discontinued
+    pick: last
