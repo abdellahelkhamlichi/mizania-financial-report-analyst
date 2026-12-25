@@ -110,5 +110,7 @@ def _matches(name: str, pattern: re.Pattern, label: str, above: str) -> bool:
     if bare != label:
         options.append(squash(bare))
     if above and not _speaks_for_itself(name, key):
-        options.append(squash(above + label))
+        heading = squash(above)
+        if not pattern.match(heading):                               # a complete name above is a heading, not the start of this label
+            options.append(squash(above + label))
     return any(o and pattern.match(o) and not (spec.reject and spec.reject.search(o)) for o in options)

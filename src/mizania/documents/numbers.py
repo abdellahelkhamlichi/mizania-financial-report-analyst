@@ -41,7 +41,7 @@ def parse(text: str, french: bool = False) -> float | None:
 SCALES = (
     (1e9, r"inbillions|enmilliards"),
     (1e6, r"inmillions|\(millions|millionsof|dollarsinmillions|enmillions|millionsde|mdh|mmad|enmmad|\(mmad"),
-    (1e3, r"inthousands|\(thousands|enmilliers|kmad|kdh|enk"),
+    (1e3, r"inthousands|\(thousands|us000s|in000s|enmilliers|kmad|kdh|enk"),
 )
 
 

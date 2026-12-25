@@ -38,7 +38,7 @@ income:
     names: {en: Interest expense, fr: Charges d'intérêts}
     sign: outflow
     patterns:
-      - ^(total)?interestexpense(s)?(net)?(ofamountscapitalized|ofcapitalizedinterest|ofportioncapitalized.*|incomenet|income|andother.*|onlongtermdebt|loss|exclud.*)?$|^interestanddebtexpense(net)?$|^interestanddebtexpense$|^interestchargesnet$|^interestnet$
+      - ^(total)?interestexpense(s)?(net)?(ofamountscapitalized|ofcapitalizedinterest.*|ofportioncapitalized.*|incomenet|income|andother.*|onlongtermdebt|loss|exclud.*)?$|^interestanddebtexpense(net)?$|^interestanddebtexpense$|^interestchargesnet$|^interestnet$
       - ^interestandrelatedcharges$|^interestexpenseandother.*$
       - ^chargesdinterets?$|^coutdelendettementfinanciernet$|^chargesfinancieres$|^interetssuremprunts$|^coutdelendettementnet$
   pretax_income:
@@ -80,7 +80,7 @@ balance:
     not: total|shortterm|heldby
   short_term_investments:
     names: {en: Short-term investments, fr: Titres de placement}
-    patterns: ["^(shortterm|current|temporary)(andother)?(investments?|marketablesecurities)(atfairvalue)?.*$|^marketablesecurities(current)?(notes?.*)?$|^investmentsinshorttermdebtsecurities$|^titres(etvaleurs)?deplacement$"]
+    patterns: ["^(shortterm|current|temporary)(andother)?(investments?|marketablesecurities)(atfairvalue)?.*$|^marketablesecurities(current)?(notes?.*|amortizedcost.*)?$|^investmentsinshorttermdebtsecurities$|^titres(etvaleurs)?deplacement$"]
     not: total|borrowings|cash
     before: ^totalcurrentassets$
   receivables:
@@ -225,6 +225,7 @@ cash_flow:
     names: {en: Change in cash, fr: Variation de trésorerie}
     patterns:
       - ^(net)?(increase|decrease|change|increasedecrease|decreaseincrease|changes)(in|of)?.*cash.*$|^(total)?(increase|decrease|increasedecrease|decreaseincrease)incash.*$
+      - ^cash(andcash)?equivalents(increase|decrease|increasedecrease|decreaseincrease)$
       - ^net(increase|decrease|increasedecrease|decreaseincrease)((for|during)the(year|period))?$
       - ^variation.*tresorerie.*$|^totaldesfluxdetresorerie.*$
     not: effect|operating|heldforsale|assetsof|discontinued|^(net)?(increases?|decreases?|changes?)+inrestricted|bookoverdraft

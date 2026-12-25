@@ -29,11 +29,13 @@ def latest(facts: pd.DataFrame) -> pd.DataFrame:
     return facts[facts.year == top]
 
 
-def against_gold(facts: pd.DataFrame) -> pd.DataFrame:
+def against_gold(facts: pd.DataFrame, documents: set[str]) -> pd.DataFrame:
     """One row per field of each gold report, with what happened to it."""
     found = latest(facts).set_index(["document", "field"])
     out = []
     for g in gold().itertuples():
+        if g.document not in documents:
+            continue
         key = (g.document, g.field)
         if key not in found.index:
             outcome = "missed" if None not in g.allowed else "rightly absent"

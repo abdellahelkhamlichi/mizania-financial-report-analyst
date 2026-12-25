@@ -32,7 +32,6 @@ CONTENT = {
                   "depreciation|amortissement|amortization", "endof(?:year|period|fiscal|the)|cloture|atend|finde"),
 }
 OPENING = {"balance": r"totalassets|totalactif|totaldelactif", "income": CONTENT["income"][3], "cash_flow": CONTENT["cash_flow"][0]}
-COMPREHENSIVE = r"statements?of(?:consolidated)?(?:other)?comprehensive(?:income|loss|earnings)|resultatglobal"
 AVOID = r"parentcompanyonly|condensedfinancialinformation|scheduleiconden|proforma|selectedfinancialdata|percentageof|quarterly|unaudited"
 FIGURE = re.compile(r"\d{1,3}(?:[,.\u00a0\u202f ]\d{3})+|\(\d+\)|\b\d{2,}\b")
 
@@ -57,7 +56,7 @@ def score(statement: str, text: str) -> float:
     figures = sum(1 for line in lines if FIGURE.search(line)) / len(lines)
     long_lines = sum(len(line) > 130 for line in lines) / len(lines)
     if statement == "income":
-        figures -= bool(re.search(COMPREHENSIVE, top)) + (not re.search(CONTENT["income"][3], whole))       # other statement, same words
+        figures -= 2 * (not re.search(CONTENT["income"][3], whole))  # no sales: the statement of comprehensive income, printed next to it
     title = bool(re.search(TITLES[statement], top)) or any(
         len(line) < 70 and re.fullmatch(rf"(?:consolidated|etat)?(?:{TITLES[statement]})(?:consolidee?s?)?", squash(line)) for line in lines)
     return 3 * title + hits + 3 * figures - 6 * long_lines - 3 * bool(re.search(AVOID, top)) - (0.5 if "pro forma" in text.lower() else 0)

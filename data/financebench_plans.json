@@ -1,0 +1,273 @@
+{
+ "note": "Formulas written by an AI assistant (Claude) from the text of the 50 questions, before any comparison with the published answers. One answer (3M, 2018 capital expenditure) had been seen while exploring the file.",
+ "plans": {
+  "financebench_id_03029": {
+   "formula": "capex[2018]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_04672": {
+   "formula": "ppe_net[2018]",
+   "unit": "money",
+   "decimals": 2,
+   "scale": "billions"
+  },
+  "financebench_id_02987": {
+   "formula": "revenue[2019] / avg(ppe_net[2018], ppe_net[2019])",
+   "unit": "ratio",
+   "decimals": 2
+  },
+  "financebench_id_07966": {
+   "formula": "avg(capex[2017] / revenue[2017], capex[2018] / revenue[2018], capex[2019] / revenue[2019])",
+   "unit": "percent",
+   "decimals": 1
+  },
+  "financebench_id_04735": {
+   "formula": "operating_cash_flow[2015] / current_liabilities[2015]",
+   "unit": "ratio",
+   "decimals": 2
+  },
+  "financebench_id_07507": {
+   "formula": "growth(operating_income[2015], operating_income[2016])",
+   "unit": "percent",
+   "decimals": 1
+  },
+  "financebench_id_03856": {
+   "formula": "operating_cash_flow[2017] / current_liabilities[2017]",
+   "unit": "ratio",
+   "decimals": 2
+  },
+  "financebench_id_10420": {
+   "formula": "net_income[2022] / avg(total_assets[2021], total_assets[2022])",
+   "unit": "ratio",
+   "decimals": 2
+  },
+  "financebench_id_06655": {
+   "formula": "365 * avg(payables[2016], payables[2017]) / (cost_of_revenue[2017] + inventories[2017] - inventories[2016])",
+   "unit": "days",
+   "decimals": 2
+  },
+  "financebench_id_08135": {
+   "formula": "growth(revenue[2016], revenue[2017])",
+   "unit": "percent",
+   "decimals": 1
+  },
+  "financebench_id_08286": {
+   "formula": "net_income[2019]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_03882": {
+   "formula": "receivables[2020]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_03069": {
+   "formula": "depreciation[2015] / revenue[2015]",
+   "unit": "percent",
+   "decimals": 1
+  },
+  "financebench_id_05718": {
+   "formula": "dividends[2020]",
+   "unit": "money",
+   "decimals": 2,
+   "scale": "billions"
+  },
+  "financebench_id_04254": {
+   "formula": "operating_income[2021] + depreciation[2021]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_02608": {
+   "formula": "avg(net_income[2015] / revenue[2015], net_income[2016] / revenue[2016], net_income[2017] / revenue[2017])",
+   "unit": "percent",
+   "decimals": 1
+  },
+  "financebench_id_04417": {
+   "formula": "inventories[2019]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_04660": {
+   "formula": "current_assets[2016] / current_liabilities[2016]",
+   "unit": "ratio",
+   "decimals": 2
+  },
+  "financebench_id_03838": {
+   "formula": "growth(revenue[2019], revenue[2020])",
+   "unit": "percent",
+   "decimals": 1
+  },
+  "financebench_id_07661": {
+   "formula": "operating_cash_flow[2020]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_10285": {
+   "formula": "ppe_net[2018]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_03473": {
+   "formula": "net_income[2017] / avg(total_assets[2016], total_assets[2017])",
+   "unit": "ratio",
+   "decimals": 2
+  },
+  "financebench_id_09724": {
+   "formula": "cost_of_revenue[2021] / revenue[2021]",
+   "unit": "percent",
+   "decimals": 1
+  },
+  "financebench_id_06272": {
+   "formula": "dividends[2022] / net_income[2022]",
+   "unit": "ratio",
+   "decimals": 2
+  },
+  "financebench_id_10130": {
+   "formula": "365 * avg(payables[2019], payables[2020]) / (cost_of_revenue[2020] + inventories[2020] - inventories[2019])",
+   "unit": "days",
+   "decimals": 2
+  },
+  "financebench_id_02981": {
+   "formula": "avg(operating_income[2019] / revenue[2019], operating_income[2020] / revenue[2020], operating_income[2021] / revenue[2021])",
+   "unit": "percent",
+   "decimals": 1
+  },
+  "financebench_id_04209": {
+   "formula": "total_assets[2021]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_05915": {
+   "formula": "revenue[2018] / avg(ppe_net[2017], ppe_net[2018])",
+   "unit": "ratio",
+   "decimals": 2
+  },
+  "financebench_id_04103": {
+   "formula": "365 * avg(inventories[2018], inventories[2019]) / cost_of_revenue[2019] + 365 * avg(receivables[2018], receivables[2019]) / revenue[2019] - 365 * avg(payables[2018], payables[2019]) / (cost_of_revenue[2019] + inventories[2019] - inventories[2018])",
+   "unit": "days",
+   "decimals": 2
+  },
+  "financebench_id_03471": {
+   "formula": "current_assets[2020] / current_liabilities[2020]",
+   "unit": "ratio",
+   "decimals": 2
+  },
+  "financebench_id_04854": {
+   "formula": "operating_cash_flow[2020] - capex[2020]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_10136": {
+   "formula": "1 - dividends[2022] / net_income[2022]",
+   "unit": "ratio",
+   "decimals": 2
+  },
+  "financebench_id_10499": {
+   "formula": "cost_of_revenue[2019] / avg(inventories[2018], inventories[2019])",
+   "unit": "ratio",
+   "decimals": 2
+  },
+  "financebench_id_04412": {
+   "formula": "revenue[2020] / avg(total_assets[2019], total_assets[2020])",
+   "unit": "ratio",
+   "decimals": 2
+  },
+  "financebench_id_03031": {
+   "formula": "current_assets[2021] - current_liabilities[2021]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_03718": {
+   "formula": "cagr(revenue[2020], revenue[2022], 2)",
+   "unit": "percent",
+   "decimals": 1
+  },
+  "financebench_id_04171": {
+   "formula": "payables[2018]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_03849": {
+   "formula": "avg(capex[2018] / revenue[2018], capex[2019] / revenue[2019], capex[2020] / revenue[2020])",
+   "unit": "percent",
+   "decimals": 1
+  },
+  "financebench_id_04700": {
+   "formula": "cost_of_revenue[2016]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_04458": {
+   "formula": "(operating_income[2015] + depreciation[2015]) / revenue[2015]",
+   "unit": "percent",
+   "decimals": 1
+  },
+  "financebench_id_03282": {
+   "formula": "current_liabilities[2017]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_04302": {
+   "formula": "avg(cost_of_revenue[2016] / revenue[2016], cost_of_revenue[2017] / revenue[2017], cost_of_revenue[2018] / revenue[2018])",
+   "unit": "percent",
+   "decimals": 1
+  },
+  "financebench_id_03531": {
+   "formula": "current_assets[2019]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_04080": {
+   "formula": "cost_of_revenue[2021] / avg(inventories[2020], inventories[2021])",
+   "unit": "ratio",
+   "decimals": 2
+  },
+  "financebench_id_04980": {
+   "formula": "capex[2021]",
+   "unit": "money",
+   "decimals": 2,
+   "scale": "billions"
+  },
+  "financebench_id_03620": {
+   "formula": "operating_income[2022] + depreciation[2022] - capex[2022]",
+   "unit": "money",
+   "decimals": 0,
+   "scale": "millions"
+  },
+  "financebench_id_04481": {
+   "formula": "(operating_income[2022] + depreciation[2022]) / revenue[2022]",
+   "unit": "percent",
+   "decimals": 1
+  },
+  "financebench_id_06247": {
+   "formula": "365 * avg(payables[2017], payables[2018]) / (cost_of_revenue[2018] + inventories[2018] - inventories[2017])",
+   "unit": "days",
+   "decimals": 2
+  },
+  "financebench_id_04784": {
+   "formula": "operating_income[2019] / revenue[2019] - operating_income[2018] / revenue[2018]",
+   "unit": "percent",
+   "decimals": 1
+  },
+  "financebench_id_06741": {
+   "formula": "avg((operating_income[2018] + depreciation[2018]) / revenue[2018], (operating_income[2019] + depreciation[2019]) / revenue[2019], (operating_income[2020] + depreciation[2020]) / revenue[2020])",
+   "unit": "percent",
+   "decimals": 1
+  }
+ }
+}

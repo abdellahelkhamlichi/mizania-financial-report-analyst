@@ -46,6 +46,8 @@ def judge(facts: list[Fact], tables: dict[str, Table], units: dict[str, float], 
         by_year[year][name] = v.fact.value
     for year, values in by_year.items():
         for rule in RULES:
+            if len({(verdicts[n, year].fact.page, verdicts[n, year].fact.box) for n in rule.fields if n in values}) < len(rule.fields):
+                continue                                             # two names for one printed figure: it cannot confirm itself
             result = holds(rule, values, grain)
             for name in rule.fields if result is not None else ():
                 if result:
