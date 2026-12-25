@@ -99,3 +99,14 @@ the reports themselves.
 3. At most 1% of the accepted figures of the gold sample are silent errors.
 4. At least 85% of the gold figures are read right and accepted.
 5. Fewer than 1 planted error in 50 is accepted, for each kind of damage, off-by-one apart.
+
+---
+
+# Distress model
+
+Written before the years 2015 to 2018 of the bankruptcy file were used. Training: until 2011. Choice of the model and of its probability
+scale: 2012 to 2014. Test, once: 2015 to 2018. What is predicted is failure in the year that follows: only the last fiscal year of a failed
+company counts as 1. Only ratios that an annual report can give are used, so the same model runs on a PDF; the market value is left out.
+
+Expectations: the boosted trees beat Altman's Z'' on the test years, with an interval of the difference in AUC above zero; the mean
+probability stays within a factor of 1.5 of the observed rate.

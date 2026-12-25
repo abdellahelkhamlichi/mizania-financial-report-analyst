@@ -9,6 +9,30 @@ sources:
   kite:                  # 67 software companies, fiscal year 2022
     commit: 85e71ad63db9ea410eccbb0158f94e7d72462b99
     base_url: https://media.githubusercontent.com/media/D-Star-AI/KITE
+  financebench_questions:
+    commit: cc39aeb4afdf33909ee1412188bf89035950c2eb
+    base_url: https://raw.githubusercontent.com/patronus-ai/financebench
+    files:
+      - {path: data/financebench_open_source.jsonl, as: questions.jsonl, sha256: a5a2aa673e573e55675fc3c0f9aa38c1cf59d2abc91edb077534f71f10a71877}
+      - {path: results/gpt-4-1106-preview_closedBook.jsonl, sha256: 166e4ca04ea4c96dd360ca0618af20873dda361ccad0a8d74af4736dd49e523c}
+      - {path: results/gpt-4-1106-preview_sharedStore.jsonl, sha256: c9eff87569a517fe5df8b23ea2ae0ad031dff21b1e944f3180abe0be11498f43}
+      - {path: results/gpt-4-1106-preview_singleStore.jsonl, sha256: 551308ab7990343d334df678fa82c4743495732f8329c573853bb0627ed7fb5f}
+      - {path: results/gpt-4-1106-preview_inContext_reverse.jsonl, sha256: 6cec692b591a1c18d58590ccdcbbb9d54eef61fcb04597c49b3c884b2f3a4e5e}
+      - {path: results/gpt-4-1106-preview_oracle.jsonl, sha256: b07efa7daa2adfe706515ea6c05e207ff59d790e0161fd3f9f9208489ec9b3b2}
+      - {path: results/claude-2_inContext_reverse.jsonl, sha256: 2f481b9cd8a298d14310fa973ea9e7ab15a16c1f6d01a03d756d9433efff7aa7}
+      - {path: results/llama2_singleStore.jsonl, sha256: 04a891aaf048ff50a474aeef887447044f5e7f9ca303a754a16b2b4d6dd07b71}
+  bankruptcy:            # 8,262 American listed companies, 1999 to 2018 (Lombardo and others, 2022)
+    commit: 8bcd8db3b432b1fa6d65e26753b5c9fc6567438d
+    base_url: https://raw.githubusercontent.com/sowide/bankruptcy_dataset
+    files:
+      - {path: american_bankruptcy_dataset.csv, sha256: d64ed85ae786d75113455ae238feb24015d19716c10ec1de3a90a52eddc7b04a}
+  morocco:               # text blocks of three annual reports, fiscal year 2024, published by a third party
+    commit: 0ae95b9d93a4f4b30ab92499d9dfecf82f3cabf8
+    base_url: https://raw.githubusercontent.com/walidchajari/financial-intelligence-platform-v2
+    files:
+      - {path: dms/data/mvp_output/COSUMAR/rapport_2024/layout.json, as: COSUMAR.json, sha256: fd95fc8bb9890fd574574ad3c67b65759639457a8f40397bf631e2626f3c58cc}
+      - {path: dms/data/mvp_output/MAROC_TELECOM/rapport_2024/layout.json, as: MAROC_TELECOM.json, sha256: 3b146ab676bb149bc7b15e1dd4ae3d394fc2e16df111f41d1402e6fe9476404a}
+      - {path: dms/data/mvp_output/OCP/rapport_2024/layout.json, as: OCP.json, sha256: 346894a08a2047415c1f85dcd0e2277c9fcc6244e6e7eef1d9258ca485152202}
 checks:
   jump: 20               # a figure more than 20 times larger or smaller than the year before is sent to a person
 split:                   # companies sorted by the SHA-256 of their name, first half for the design
@@ -16,3 +40,6 @@ split:                   # companies sorted by the SHA-256 of their name, first 
            PepsiCo, Adobe, Coca-Cola]
   test: [Boeing, Lockheed Martin, Kraft Heinz, CVS Health, Pfizer, Intel, Verizon, Costco, Johnson & Johnson, American Water Works, Microsoft,
          Nike, Oracle, Netflix, Apple, AES Corporation]
+distress:                # the split advised by the authors of the data; the last years are used once
+  train_until: 2011
+  valid_until: 2014

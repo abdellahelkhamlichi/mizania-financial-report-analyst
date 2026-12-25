@@ -1,0 +1,81 @@
+{
+ "reports": 128,
+ "pages": 20417,
+ "companies": 16,
+ "three_statements_found": 1.0,
+ "figures": 11645,
+ "figures_main_year": 4541,
+ "accepted_share": 0.9757762607355208,
+ "contradictions": {
+  "pairs": 5865,
+  "different": 480
+ },
+ "planted": {
+  "all": 7957,
+  "accepted_all": 0.011813497549327636,
+  "off_by_one_apart": 7876,
+  "accepted_off_by_one_apart": 0.0034281361097003556,
+  "by_kind": {
+   "a digit lost": {
+    "mean": 0.0007,
+    "sum": 1,
+    "count": 1496
+   },
+   "one wrong digit": {
+    "mean": 0.0041,
+    "sum": 6,
+    "count": 1460
+   },
+   "sign lost": {
+    "mean": 0.0135,
+    "sum": 2,
+    "count": 148
+   },
+   "the other year": {
+    "mean": 0.0026,
+    "sum": 4,
+    "count": 1529
+   },
+   "the row below": {
+    "mean": 0.0088,
+    "sum": 13,
+    "count": 1469
+   },
+   "two digits swapped": {
+    "mean": 0.0007,
+    "sum": 1,
+    "count": 1518
+   },
+   "unit of the page": {
+    "mean": 0.0,
+    "sum": 0,
+    "count": 256
+   }
+  }
+ },
+ "doubts": {
+  "no witness": 33,
+  "another report gives a different figure": 28,
+  "another line has the same kind of name and another figure": 25,
+  "there are minority interests, but the shareholders' part of net income was not found": 18,
+  "fails: Total assets equal total liabilities plus total equity": 6,
+  "moved more than 20 times in one year": 1
+ },
+ "gold": {
+  "outcomes": {
+   "right and accepted": 554,
+   "rightly absent": 101,
+   "right, to review": 15,
+   "wrong, to review": 1,
+   "missed": 1
+  },
+  "accepted": 554,
+  "silent_error_rate": 0.0,
+  "silent_error_interval": [
+   0.0,
+   0.0069
+  ],
+  "gold_figures": 570,
+  "right_and_accepted_rate": 0.9719298245614035
+ }
+}
