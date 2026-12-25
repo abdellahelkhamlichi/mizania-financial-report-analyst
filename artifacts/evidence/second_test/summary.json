@@ -1,0 +1,84 @@
+{
+ "freeze": "freeze-2",
+ "reports": 94,
+ "three_statements_found": 0.9574468085106383,
+ "figures_main_year": 3072,
+ "accepted_share": 0.9518229166666666,
+ "gold": {
+  "outcomes": {
+   "right and accepted": 405,
+   "rightly absent": 87,
+   "right, to review": 7,
+   "missed": 3,
+   "SILENT ERROR": 2
+  },
+  "accepted": 407,
+  "silent_error_rate": 0.004914004914004914,
+  "silent_error_interval": [
+   0.0013,
+   0.0177
+  ],
+  "gold_figures": 416,
+  "right_and_accepted_rate": 0.9735576923076923
+ },
+ "silent_errors_detail": [
+  {
+   "document": "MCDONALDS_2022_10K",
+   "field": "sga",
+   "value": 370400000.0,
+   "label": "Depreciation and amortization"
+  },
+  {
+   "document": "CLOUD14_2022_10K",
+   "field": "cash_end",
+   "value": 2455369000.0,
+   "label": "Cash and cash equivalents"
+  }
+ ],
+ "contradictions": {
+  "pairs": 578,
+  "different": 9
+ },
+ "planted": {
+  "all": 5765,
+  "accepted_all": 0.01144839549002602,
+  "off_by_one_apart": {
+   "a digit lost": {
+    "mean": 0.0019,
+    "sum": 2,
+    "count": 1073
+   },
+   "one wrong digit": {
+    "mean": 0.0067,
+    "sum": 7,
+    "count": 1045
+   },
+   "sign lost": {
+    "mean": 0.0234,
+    "sum": 5,
+    "count": 214
+   },
+   "the other year": {
+    "mean": 0.0037,
+    "sum": 4,
+    "count": 1083
+   },
+   "the row below": {
+    "mean": 0.0058,
+    "sum": 6,
+    "count": 1032
+   },
+   "two digits swapped": {
+    "mean": 0.0028,
+    "sum": 3,
+    "count": 1086
+   },
+   "unit of the page": {
+    "mean": 0.0,
+    "sum": 0,
+    "count": 182
+   }
+  },
+  "accepted_off_by_one_apart": 0.004724409448818898
+ }
+}
