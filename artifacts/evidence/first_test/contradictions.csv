@@ -1,0 +1,370 @@
+company,report_year,year,field,printed,label,printed_n,label_n,cause
+Boeing,2017,2017,receivables,"10,516","Accounts receivable, net","2,894","Accounts receivable, net",changed by the company
+Boeing,2017,2017,inventories,"44,344","Inventories, net of advances and progress billings","61,388",Inventories,changed by the company
+Boeing,2017,2017,current_assets,"65,161",Total current assets,"85,194",Total current assets,changed by the company
+Boeing,2017,2017,total_assets,"$92,333",Total assets,"$112,362",Total assets,changed by the company
+Boeing,2017,2017,current_liabilities,"56,269",Total current liabilities,"74,648",Total current liabilities,changed by the company
+Boeing,2017,2017,retained_earnings,"45,320",Retained earnings,"49,618",Retained earnings,changed by the company
+Boeing,2017,2017,equity_parent,355,Total shareholders’ equity,"1,656",Total shareholders’ equity,changed by the company
+Boeing,2017,2017,equity_total,412,Total equity,"1,713",Total equity,changed by the company
+Boeing,2017,2017,liabilities_and_equity,"$92,333",Total liabilities and equity,"$112,362",Total liabilities and equity,changed by the company
+Boeing,2017,2016,revenue,"94,571",Total revenues,"93,496",Total revenues,changed by the company
+Boeing,2017,2017,revenue,"93,392",Total revenues,"94,005",Total revenues,changed by the company
+Boeing,2017,2016,cost_of_revenue,"(8,018)",Cost of services,"(7,954)",Cost of services,wrong row
+Boeing,2017,2017,cost_of_revenue,"(7,631)",Cost of services,"(7,663)",Cost of services,wrong row
+Boeing,2017,2016,operating_income,"5,834",Earnings from operations,"6,527",Earnings from operations,changed by the company
+Boeing,2017,2017,operating_income,"10,278",Earnings from operations,"10,344",Earnings from operations,changed by the company
+Boeing,2017,2016,pretax_income,"5,568",Earnings before income taxes,"5,783",Earnings before income taxes,changed by the company
+Boeing,2017,2017,pretax_income,"10,047",Earnings before income taxes,"10,107",Earnings before income taxes,changed by the company
+Boeing,2017,2016,income_tax,(673),Income tax expense,(749),Income tax expense,changed by the company
+Boeing,2017,2017,income_tax,"(1,850)",Income tax expense,"(1,649)",Income tax expense,changed by the company
+Boeing,2017,2016,net_income_total,"$4,895",Net earnings,"$5,034",Net earnings,changed by the company
+Boeing,2017,2017,net_income_total,"$8,197",Net earnings,"$8,458",Net earnings,changed by the company
+Boeing,2017,2016,net_income_cash_flow,"$4,895",Net earnings,"$5,034",Net earnings,changed by the company
+Boeing,2017,2017,net_income_cash_flow,"$8,197",Net earnings,"$8,458",Net earnings,changed by the company
+Boeing,2017,2016,depreciation,"1,910",Depreciation and amortization,"1,889",Depreciation and amortization,changed by the company
+Boeing,2017,2017,depreciation,"2,069",Depreciation and amortization,"2,047",Depreciation and amortization,changed by the company
+Boeing,2017,2017,investing_cash_flow,"(2,062)",Net cash used by investing activities,"(2,058)",Net cash used by investing activities,changed by the company
+Boeing,2017,2017,net_change_cash,12,Net decrease in cash and cash equivalents,18,"Net (decrease) / increase in cash & cash equivalents, including restricted",changed by the company
+Boeing,2017,2016,cash_begin,"11,302",Cash and cash equivalents at beginning of year,"11,371","Cash & cash equivalents, including restricted, at beginning of year",changed by the company
+Boeing,2017,2017,cash_begin,"8,801",Cash and cash equivalents at beginning of year,"8,869","Cash & cash equivalents, including restricted, at beginning of year",changed by the company
+Boeing,2018,2017,cash_end,"$8,813",Cash and cash equivalents at end of year,"8,887","Cash & cash equivalents, including restricted, at end of year",changed by the company
+Boeing,2018,2018,cash_end,"$7,637",Cash and cash equivalents at end of year,"7,813","Cash & cash equivalents, including restricted, at end of year",changed by the company
+Boeing,2019,2018,cash_end,"7,813","Cash & cash equivalents, including restricted, at end of year","$7,637",Cash and cash equivalents at end of year,changed by the company
+Boeing,2019,2019,cash_end,"9,571","Cash & cash equivalents, including restricted, at end of year","$9,485",Cash and cash equivalents at end of year,changed by the company
+Lockheed Martin,2015,2015,receivables,"8,061","Receivables, net","7,254","Receivables, net",changed by the company
+Lockheed Martin,2015,2015,inventories,"4,962","Inventories, net","4,819","Inventories, net",changed by the company
+Lockheed Martin,2015,2015,current_assets,"16,198",Total current assets,"14,573",Total current assets,changed by the company
+Lockheed Martin,2015,2015,ppe_net,"5,490","Property, plant and equipment, net","5,389","Property, plant and equipment, net",changed by the company
+Lockheed Martin,2015,2015,goodwill,"13,576",Goodwill,"10,695",Goodwill,changed by the company
+Lockheed Martin,2015,2015,total_assets,"$49,128",Total assets,"$49,304",Total assets,changed by the company
+Lockheed Martin,2015,2015,payables,"$1,974",Accounts payable,"$1,745",Accounts payable,changed by the company
+Lockheed Martin,2015,2015,current_liabilities,"14,057",Total current liabilities,"13,918",Total current liabilities,changed by the company
+Lockheed Martin,2015,2015,total_liabilities,"46,031",Total liabilities,"46,207",Total liabilities,changed by the company
+Lockheed Martin,2015,2015,liabilities_and_equity,"$49,128",Total liabilities and stockholders’ equity,"$49,304",Total liabilities and equity,changed by the company
+Lockheed Martin,2015,2014,revenue,"45,600",Total net sales,"39,946",Total net sales,changed by the company
+Lockheed Martin,2015,2015,revenue,"46,132",Total net sales,"40,536",Total net sales,changed by the company
+Lockheed Martin,2015,2014,cost_of_revenue,"(40,345)",Total cost of sales,"(35,263)",Total cost of sales,changed by the company
+Lockheed Martin,2015,2015,cost_of_revenue,"(40,932)",Total cost of sales,"(36,044)",Total cost of sales,changed by the company
+Lockheed Martin,2015,2014,gross_profit,"5,255",Gross profit,"4,683",Gross profit,changed by the company
+Lockheed Martin,2015,2015,gross_profit,"5,200",Gross profit,"4,492",Gross profit,changed by the company
+Lockheed Martin,2015,2014,operating_income,"5,592",Operating profit,"5,012",Operating profit,changed by the company
+Lockheed Martin,2015,2015,operating_income,"5,436",Operating profit,"4,712",Operating profit,changed by the company
+Lockheed Martin,2015,2014,pretax_income,"5,258",Earnings from continuing operations before income taxes,"4,677",Earnings from continuing operations before income taxes,changed by the company
+Lockheed Martin,2015,2015,pretax_income,"5,023",Earnings from continuing operations before income taxes,"4,299",Earnings from continuing operations before income taxes,changed by the company
+Lockheed Martin,2015,2014,income_tax,"(1,644)",Income tax expense,"(1,424)",Income tax expense,changed by the company
+Lockheed Martin,2015,2015,income_tax,"(1,418)",Income tax expense,"(1,173)",Income tax expense,changed by the company
+Lockheed Martin,2016,2016,equity_total,"1,606",Total equity,"1,511",Total stockholders’ (deficit) equity,changed by the company
+Lockheed Martin,2017,2017,receivables,"8,603","Receivables, net","2,265","Receivables, net",changed by the company
+Lockheed Martin,2017,2017,inventories,"4,487","Inventories, net","2,878",Inventories,changed by the company
+Lockheed Martin,2017,2017,current_assets,"17,461",Total current assets,"17,505",Total current assets,changed by the company
+Lockheed Martin,2017,2017,total_assets,"$46,521",Total assets,"$46,620",Total assets,changed by the company
+Lockheed Martin,2017,2017,current_liabilities,"12,637",Total current liabilities,"12,913",Total current liabilities,changed by the company
+Lockheed Martin,2017,2017,retained_earnings,"11,573",Retained earnings,"11,405",Retained earnings,changed by the company
+Lockheed Martin,2017,2017,equity_parent,(683),Total stockholders’ (deficit) equity,(850),Total stockholders’ equity (deficit),changed by the company
+Lockheed Martin,2017,2017,equity_total,(683),Total stockholders’ (deficit) equity,(776),Total equity (deficit),changed by the company
+Lockheed Martin,2017,2016,revenue,"47,248",Total net sales,"47,290",Total net sales,changed by the company
+Lockheed Martin,2017,2017,revenue,"51,048",Total net sales,"49,960",Total net sales,changed by the company
+Lockheed Martin,2017,2016,cost_of_revenue,"(42,186)",Total cost of sales,"(41,889)",Total cost of sales,changed by the company
+Lockheed Martin,2017,2017,cost_of_revenue,"(45,500)",Total cost of sales,"(43,589)",Total cost of sales,changed by the company
+Lockheed Martin,2017,2016,gross_profit,"5,062",Gross profit,"5,401",Gross profit,changed by the company
+Lockheed Martin,2017,2017,gross_profit,"5,548",Gross profit,"6,371",Gross profit,changed by the company
+Lockheed Martin,2017,2016,operating_income,"5,549",Operating profit,"5,888",Operating profit,changed by the company
+Lockheed Martin,2017,2017,operating_income,"5,921",Operating profit,"6,744",Operating profit,changed by the company
+Lockheed Martin,2017,2016,pretax_income,"4,886",Earnings from continuing operations before income taxes,"4,754",Earnings from continuing operations before income taxes,changed by the company
+Lockheed Martin,2017,2017,pretax_income,"5,269",Earnings from continuing operations before income taxes,"5,246",Earnings from continuing operations before income taxes,changed by the company
+Lockheed Martin,2017,2016,income_tax,"(1,133)",Income tax expense,"(1,093)",Income tax expense,changed by the company
+Lockheed Martin,2017,2017,income_tax,"(3,340)",Income tax expense,"(3,356)",Income tax expense,changed by the company
+Lockheed Martin,2017,2016,net_income_total,"$5,302",Net earnings,"$5,173",Net earnings,changed by the company
+Lockheed Martin,2017,2017,net_income_total,"$2,002",Net earnings,"$1,963",Net earnings,changed by the company
+Lockheed Martin,2017,2016,net_income_cash_flow,"$5,302",Net earnings,"$5,173",Net earnings,changed by the company
+Lockheed Martin,2017,2017,net_income_cash_flow,"$2,002",Net earnings,"$1,963",Net earnings,changed by the company
+Kraft Heinz,2017,2017,inventories,"2,815",Inventories,"2,760",Inventories,changed by the company
+Kraft Heinz,2017,2017,current_assets,"7,266",Total current assets,"7,201",Total current assets,changed by the company
+Kraft Heinz,2017,2017,ppe_net,"7,120","Property, plant and equipment, net","7,061","Property, plant and equipment, net",changed by the company
+Kraft Heinz,2017,2017,total_assets,"$120,232",TOTAL ASSETS,"$120,092",TOTAL ASSETS,changed by the company
+Kraft Heinz,2017,2017,payables,"4,449",Trade payables,"4,362",Trade payables,changed by the company
+Kraft Heinz,2017,2017,current_liabilities,"10,132",Total current liabilities,"10,154",Total current liabilities,changed by the company
+Kraft Heinz,2017,2017,long_term_debt,"28,333",Long-term debt,"28,308",Long-term debt,changed by the company
+Kraft Heinz,2017,2017,retained_earnings,"8,589",Retained earnings/(deficit),"8,495",Retained earnings/(deficit),changed by the company
+Kraft Heinz,2017,2017,equity_parent,"66,034",Total shareholders' equity,"65,863",Total shareholders' equity,changed by the company
+Kraft Heinz,2017,2017,equity_total,"66,241",TOTAL EQUITY,"66,070",TOTAL EQUITY,changed by the company
+Kraft Heinz,2017,2017,liabilities_and_equity,"$120,232",TOTAL LIABILITIES AND EQUITY,"$120,092",TOTAL LIABILITIES AND EQUITY,changed by the company
+Kraft Heinz,2018,2017,dividends,—,Dividends paid - Series A Preferred Stock,"(2,888)",Dividends paid,wrong row
+Kraft Heinz,2018,2018,dividends,—,Dividends paid - Series A Preferred Stock,"(3,183)",Dividends paid,wrong row
+Kraft Heinz,2020,2020,inventories,"2,554",Inventories,"2,773",Inventories,changed by the company
+CVS Health,2015,2015,current_assets,"30,378",Total current assets,"29,158",Total current assets,changed by the company
+CVS Health,2015,2015,total_assets,"$93,657",Total assets,"$92,437",Total assets,changed by the company
+CVS Health,2015,2015,liabilities_and_equity,"$93,657",Total liabilities and shareholders’ equity,"$92,437",Total liabilities and shareholders’ equity,changed by the company
+CVS Health,2016,2015,operating_income,"9,454",Operating profit,"9,475",Operating profit,changed by the company
+CVS Health,2016,2016,operating_income,"10,338",Operating profit,"10,366",Operating profit,changed by the company
+CVS Health,2016,2015,operating_cash_flow,"$8,412",Net cash provided by operating activities,"$8,539",Net cash provided by operating activities,changed by the company
+CVS Health,2016,2016,operating_cash_flow,"$10,069",Net cash provided by operating activities,"$10,141",Net cash provided by operating activities,changed by the company
+CVS Health,2016,2015,financing_cash_flow,"5,006",Net cash (used in) provided by financing activities,"4,879",Net cash provided by (used in) financing activities,changed by the company
+CVS Health,2016,2016,financing_cash_flow,"(6,689)",Net cash (used in) provided by financing activities,"(6,761)",Net cash provided by (used in) financing activities,changed by the company
+CVS Health,2017,2016,cost_of_revenue,"148,669",Cost of revenues,"146,533",Cost of products sold,changed by the company
+CVS Health,2017,2017,cost_of_revenue,"156,220",Cost of revenues,"153,448",Cost of products sold,changed by the company
+CVS Health,2017,2016,operating_income,"10,366",Operating profit,"10,386",Operating income,changed by the company
+CVS Health,2017,2017,operating_income,"9,517",Operating profit,"9,538",Operating income,changed by the company
+CVS Health,2017,2016,interest_expense,"1,058","Interest expense, net","1,078",Interest expense,changed by the company
+CVS Health,2017,2017,interest_expense,"1,041","Interest expense, net","1,062",Interest expense,changed by the company
+CVS Health,2017,2017,investing_cash_flow,"(2,932)",Net cash used in investing activities,"(2,877)",Net cash used in investing activities,changed by the company
+CVS Health,2017,2017,net_change_cash,"(1,675)",Net increase (decrease) in cash and cash equivalents,"(1,620)","Net increase (decrease) in cash, cash equivalents and restricted cash",changed by the company
+CVS Health,2017,2016,cash_begin,"2,459",Cash and cash equivalents at the beginning of the period,"2,608","Cash, cash equivalents and restricted cash at the beginning of the period",changed by the company
+CVS Health,2017,2017,cash_begin,"3,371",Cash and cash equivalents at the beginning of the period,"3,520","Cash, cash equivalents and restricted cash at the beginning of the period",changed by the company
+CVS Health,2017,2016,cash_end,"$3,371",Cash and cash equivalents at the end of the period,"$3,520","Cash, cash equivalents and restricted cash at the end of the period",changed by the company
+CVS Health,2017,2017,cash_end,"$1,696",Cash and cash equivalents at the end of the period,"$1,900","Cash, cash equivalents and restricted cash at the end of the period",changed by the company
+CVS Health,2020,2019,financing_cash_flow,"(7,850)",Net cash provided by (used in) financing activities,"(7,654)",Net cash used in financing activities,changed by the company
+CVS Health,2020,2020,financing_cash_flow,"(8,155)",Net cash provided by (used in) financing activities,"(7,696)",Net cash used in financing activities,changed by the company
+CVS Health,2020,2019,net_change_cash,"1,659","Net increase in cash, cash equivalents and restricted cash","1,855","Net increase in cash, cash equivalents and restricted cash",changed by the company
+CVS Health,2020,2020,net_change_cash,"2,176","Net increase in cash, cash equivalents and restricted cash","2,635","Net increase in cash, cash equivalents and restricted cash",changed by the company
+CVS Health,2020,2019,cash_begin,"4,295","Cash, cash equivalents and restricted cash at the beginning of the period","6,553","Cash, cash equivalents and restricted cash at the beginning of the period",changed by the company
+CVS Health,2020,2020,cash_begin,"5,954","Cash, cash equivalents and restricted cash at the beginning of the period","8,408","Cash, cash equivalents and restricted cash at the beginning of the period",changed by the company
+CVS Health,2020,2019,cash_end,"$5,954","Cash, cash equivalents and restricted cash at the end of the period","$8,408","Cash, cash equivalents and restricted cash at the end of the period",changed by the company
+CVS Health,2020,2020,cash_end,"$8,130","Cash, cash equivalents and restricted cash at the end of the period","$11,043","Cash, cash equivalents and restricted cash at the end of the period",changed by the company
+Pfizer,2015,2015,long_term_debt,"28,818",Long-term debt,"28,740",Long-term debt,changed by the company
+Pfizer,2015,2015,total_liabilities,"102,463",Total liabilities,"102,384",Total liabilities,changed by the company
+Pfizer,2015,2014,operating_cash_flow,"16,883",Net cash provided by operating activities,"17,084",Net cash provided by operating activities,changed by the company
+Pfizer,2015,2015,operating_cash_flow,"14,512",Net cash provided by operating activities,"14,688",Net cash provided by operating activities,changed by the company
+Pfizer,2015,2014,financing_cash_flow,"(9,986)",Net cash used in financing activities,"(10,187)",Net cash used in financing activities,changed by the company
+Pfizer,2015,2015,financing_cash_flow,"(10,233)",Net cash used in financing activities,"(10,409)",Net cash used in financing activities,changed by the company
+Pfizer,2017,2016,operating_cash_flow,"15,901",Net cash provided by operating activities,"16,192",Net cash provided by operating activities,changed by the company
+Pfizer,2017,2017,operating_cash_flow,"16,470",Net cash provided by operating activities,"16,802",Net cash provided by operating activities,changed by the company
+Pfizer,2017,2016,investing_cash_flow,"(7,811)",Net cash used in investing activities,"(7,791)",Net cash provided by/(used in) investing activities,changed by the company
+Pfizer,2017,2016,financing_cash_flow,"(8,921)",Net cash used in financing activities,"(9,228)",Net cash used in financing activities,changed by the company
+Pfizer,2017,2017,financing_cash_flow,"(13,035)",Net cash used in financing activities,"(13,350)",Net cash used in financing activities,changed by the company
+Pfizer,2017,2016,net_change_cash,"(1,046)",Net increase/(decrease) in cash and cash equivalents,"(1,041)",Net decrease in cash and cash equivalents and restricted cash and cash equivalents,changed by the company
+Pfizer,2017,2017,net_change_cash,"(1,254)",Net increase/(decrease) in cash and cash equivalents,"(1,235)",Net decrease in cash and cash equivalents and restricted cash and cash equivalents,changed by the company
+Pfizer,2017,2016,cash_begin,"3,641","Cash and cash equivalents, beginning","3,707","Cash and cash equivalents and restricted cash and cash equivalents, beginning",changed by the company
+Pfizer,2017,2017,cash_begin,"2,595","Cash and cash equivalents, beginning","2,666","Cash and cash equivalents and restricted cash and cash equivalents, beginning",changed by the company
+Pfizer,2017,2016,cash_end,"$2,595","Cash and cash equivalents, end","$2,666","Cash and cash equivalents and restricted cash and cash equivalents, end",changed by the company
+Pfizer,2017,2017,cash_end,"$1,342","Cash and cash equivalents, end","$1,431","Cash and cash equivalents and restricted cash and cash equivalents, end",changed by the company
+Pfizer,2019,2019,cash,"$1,305",Cash and cash equivalents,"$1,121",Cash and cash equivalents,changed by the company
+Pfizer,2019,2019,receivables,"8,724","Trade accounts receivable, less allowance for doubtful accounts: 2019—$527; 2018—$541","6,772","Trade accounts receivable, less allowance for doubtful accounts: 2020—$508; 2019—$493",changed by the company
+Pfizer,2019,2019,inventories,"8,283",Inventories,"7,068",Inventories,changed by the company
+Pfizer,2019,2019,goodwill,"58,653",Goodwill,"48,202",Goodwill,changed by the company
+Pfizer,2019,2019,total_assets,"$167,489",Total assets,"$167,594",Total assets,changed by the company
+Pfizer,2019,2019,total_liabilities,"104,042",Total liabilities,"104,148",Total liabilities,changed by the company
+Pfizer,2019,2019,liabilities_and_equity,"$167,489",Total liabilities and equity,"$167,594",Total liabilities and equity,changed by the company
+Pfizer,2019,2018,depreciation,"6,384",Depreciation and amortization,"6,150",Depreciation and amortization,changed by the company
+Pfizer,2019,2019,depreciation,"6,010",Depreciation and amortization,"5,795",Depreciation and amortization,changed by the company
+Pfizer,2019,2018,stock_compensation,949,Share-based compensation expense,923,Share-based compensation expense,changed by the company
+Pfizer,2019,2019,stock_compensation,718,Share-based compensation expense,688,Share-based compensation expense,changed by the company
+Pfizer,2019,2018,capex,"(2,042)","Purchases of property, plant and equipment","(1,984)","Purchases of property, plant and equipment",changed by the company
+Pfizer,2019,2019,capex,"(2,176)","Purchases of property, plant and equipment","(2,072)","Purchases of property, plant and equipment",changed by the company
+Pfizer,2020,2020,receivables,"7,930","Trade accounts receivable, less allowance for doubtful accounts: 2020—$508; 2019—$493","7,913","Trade accounts receivable, less allowance for doubtful accounts: 2021—$492; 2020—$508",changed by the company
+Pfizer,2020,2020,inventories,"8,046",Inventories,"8,020",Inventories,changed by the company
+Pfizer,2020,2020,ppe_net,"13,900","Property, plant and equipment","13,745","Property, plant and equipment",changed by the company
+Pfizer,2020,2020,payables,"4,309",Trade accounts payable,"4,283",Trade accounts payable,changed by the company
+Pfizer,2020,2020,retained_earnings,"96,770",Retained earnings,"90,392",Retained earnings,changed by the company
+Pfizer,2020,2019,depreciation,"5,795",Depreciation and amortization,"5,755",Depreciation and amortization,changed by the company
+Pfizer,2020,2020,depreciation,"4,777",Depreciation and amortization,"4,681",Depreciation and amortization,changed by the company
+Pfizer,2020,2019,capex,"(2,072)","Purchases of property, plant and equipment","(2,046)","Purchases of property, plant and equipment",changed by the company
+Pfizer,2020,2020,capex,"(2,252)","Purchases of property, plant and equipment","(2,226)","Purchases of property, plant and equipment",changed by the company
+Intel,2015,2015,current_assets,"40,356",Total current assets,"38,320",Total current assets,changed by the company
+Intel,2015,2015,total_assets,"$103,065",Total assets,"$101,459",Total assets,changed by the company
+Intel,2015,2015,current_liabilities,"15,667",Total current liabilities,"15,646",Total current liabilities,changed by the company
+Intel,2015,2015,liabilities_and_equity,"$103,065","Total liabilities, temporary equity, and stockholders’ equity","$101,459","Total liabilities, temporary equity, and stockholders’ equity",changed by the company
+Intel,2017,2016,cost_of_revenue,"23,196",Cost of sales,"23,154",Cost of sales,changed by the company
+Intel,2017,2017,cost_of_revenue,"23,692",Cost of sales,"23,663",Cost of sales,changed by the company
+Intel,2017,2016,gross_profit,"36,191",Gross margin,"36,233",Gross margin,changed by the company
+Intel,2017,2017,gross_profit,"39,069",Gross margin,"39,098",Gross margin,changed by the company
+Intel,2021,2021,short_term_investments,"2,103",Short-term investments,"24,426",Short-term investments,changed by the company
+Intel,2021,2021,current_assets,"57,718",Total current assets,"58,558",Total current assets,changed by the company
+Intel,2021,2020,operating_cash_flow,"35,384",Net cash provided by operating activities,"35,864",Net cash provided by operating activities,changed by the company
+Intel,2021,2021,operating_cash_flow,"29,991",Net cash provided by operating activities,"29,456",Net cash provided by operating activities,changed by the company
+Intel,2021,2020,investing_cash_flow,"(20,796)",Net cash used for investing activities,"(21,524)",Net cash used for investing activities,changed by the company
+Intel,2021,2021,investing_cash_flow,"(25,167)",Net cash used for investing activities,"(24,449)",Net cash used for investing activities,changed by the company
+Intel,2021,2020,financing_cash_flow,"(12,917)",Net cash provided by (used for) financing activities,"(12,669)",Net cash provided by (used for) financing activities,changed by the company
+Intel,2021,2021,financing_cash_flow,"(5,862)",Net cash provided by (used for) financing activities,"(6,045)",Net cash provided by (used for) financing activities,changed by the company
+Verizon,2015,2015,current_assets,"22,280",Total current assets,"22,355",Total current assets,changed by the company
+Verizon,2015,2015,total_assets,"$244,640",Total assets,"$244,175",Total assets,changed by the company
+Verizon,2015,2015,long_term_debt,"103,705",Long-term debt,"103,240",Long-term debt,changed by the company
+Verizon,2015,2015,liabilities_and_equity,"$244,640",Total liabilities and equity,"$244,175",Total liabilities and equity,changed by the company
+Verizon,2016,2015,operating_cash_flow,"38,930",Net cash provided by operating activities,"39,027",Net cash provided by operating activities,changed by the company
+Verizon,2016,2016,operating_cash_flow,"22,715",Net cash provided by operating activities,"22,810",Net cash provided by operating activities,changed by the company
+Verizon,2016,2015,financing_cash_flow,"(15,015)",Net cash used in financing activities,"(15,112)",Net cash used in financing activities,changed by the company
+Verizon,2016,2016,financing_cash_flow,"(13,322)",Net cash used in financing activities,"(13,417)",Net cash used in financing activities,changed by the company
+Verizon,2017,2016,cost_of_revenue,"29,186",Cost of services (exclusive of items shown below),"30,463",Cost of services (exclusive of items shown below),changed by the company
+Verizon,2017,2017,cost_of_revenue,"29,409",Cost of services (exclusive of items shown below),"30,916",Cost of services (exclusive of items shown below),changed by the company
+Verizon,2017,2016,sga,"31,569","$1,007 and $0, respectively)","28,102","$1,774 and $1,007, respectively)",changed by the company
+Verizon,2017,2017,sga,"30,110","$1,007 and $0, respectively)","28,592","$1,774 and $1,007, respectively)",changed by the company
+Verizon,2017,2016,operating_income,"27,059",Operating Income,"29,249",Operating Income,changed by the company
+Verizon,2017,2016,operating_cash_flow,"22,810",Net cash provided by operating activities,"21,689",Net cash provided by operating activities,changed by the company
+Verizon,2017,2017,operating_cash_flow,"25,305",Net cash provided by operating activities,"24,318",Net cash provided by operating activities,changed by the company
+Verizon,2017,2016,investing_cash_flow,"(10,983)",Net cash used in investing activities,"(9,874)",Net cash used in investing activities,changed by the company
+Verizon,2017,2017,investing_cash_flow,"(19,372)",Net cash used in investing activities,"(18,456)",Net cash used in investing activities,changed by the company
+Verizon,2017,2016,financing_cash_flow,"(13,417)",Net cash used in financing activities,"(13,376)",Net cash used in financing activities,changed by the company
+Verizon,2017,2017,financing_cash_flow,"(6,734)",Net cash used in financing activities,"(6,151)",Net cash used in financing activities,changed by the company
+Verizon,2017,2016,net_change_cash,"(1,590)",Decrease in cash and cash equivalents,"(1,561)","Increase (decrease) in cash, cash equivalents and restricted cash",changed by the company
+Verizon,2017,2017,net_change_cash,(801),Decrease in cash and cash equivalents,(289),"Increase (decrease) in cash, cash equivalents and restricted cash",changed by the company
+Verizon,2017,2016,cash_begin,"4,470","Cash and cash equivalents, beginning of period","4,738","Cash, cash equivalents and restricted cash, beginning of period",changed by the company
+Verizon,2017,2017,cash_begin,"2,880","Cash and cash equivalents, beginning of period","3,177","Cash, cash equivalents and restricted cash, beginning of period",changed by the company
+Verizon,2017,2016,cash_end,"$2,880","Cash and cash equivalents, end of period","$3,177","Cash, cash equivalents and restricted cash, end of period (Note 1)",changed by the company
+Verizon,2017,2017,cash_end,"$2,079","Cash and cash equivalents, end of period","$2,888","Cash, cash equivalents and restricted cash, end of period (Note 1)",changed by the company
+Verizon,2019,2019,receivables,"25,429","Accounts receivable, net of allowances of $733 and $765","26,162",Accounts receivable,wrong row
+Costco,2015,2015,current_assets,"17,299",Total current assets,"16,779",Total current assets,changed by the company
+Costco,2015,2015,total_assets,"$33,440",TOTAL ASSETS,"$33,017",TOTAL ASSETS,changed by the company
+Costco,2015,2015,long_term_debt,"4,864","LONG-TERM DEBT, excluding current portion","4,852","LONG-TERM DEBT, excluding current portion",changed by the company
+Costco,2015,2015,total_liabilities,"22,597",Total liabilities,"22,174",Total liabilities,changed by the company
+Costco,2015,2015,liabilities_and_equity,"$33,440",TOTAL LIABILITIES AND EQUITY,"$33,017",TOTAL LIABILITIES AND EQUITY,changed by the company
+Costco,2021,2020,sga,"16,332","Selling, general and administrative","16,387","Selling, general and administrative",changed by the company
+Costco,2021,2021,sga,"18,461","Selling, general and administrative","18,537","Selling, general and administrative",changed by the company
+Johnson & Johnson,2015,2014,operating_cash_flow,"18,471",Net cash flows from operating activities,"18,710",Net cash flows from operating activities,changed by the company
+Johnson & Johnson,2015,2015,operating_cash_flow,"19,279",Net cash flows from operating activities,"19,569",Net cash flows from operating activities,changed by the company
+Johnson & Johnson,2015,2014,financing_cash_flow,"(12,260)",Net cash used by financing activities,"(12,499)",Net cash used by financing activities,changed by the company
+Johnson & Johnson,2015,2015,financing_cash_flow,"(10,846)",Net cash used by financing activities,"(11,136)",Net cash used by financing activities,changed by the company
+Johnson & Johnson,2017,2016,cost_of_revenue,"21,685",Cost of products sold,"21,789",Cost of products sold,changed by the company
+Johnson & Johnson,2017,2017,cost_of_revenue,"25,354",Cost of products sold,"25,439",Cost of products sold,changed by the company
+Johnson & Johnson,2017,2016,gross_profit,"50,205",Gross profit,"50,101",Gross profit,changed by the company
+Johnson & Johnson,2017,2017,gross_profit,"51,096",Gross profit,"51,011",Gross profit,changed by the company
+Johnson & Johnson,2017,2016,research,"9,095",Research and development expense,"9,143",Research and development expense,changed by the company
+Johnson & Johnson,2017,2017,research,"10,554",Research and development expense,"10,594",Research and development expense,changed by the company
+Johnson & Johnson,2017,2016,sga,"19,945","Selling, marketing and administrative expenses","20,067","Selling, marketing and administrative expenses",changed by the company
+Johnson & Johnson,2017,2017,sga,"21,420","Selling, marketing and administrative expenses","21,520","Selling, marketing and administrative expenses",changed by the company
+American Water Works,2016,2015,operating_cash_flow,"1,179",Net cash provided by operating activities,"1,195",Net cash provided by operating activities,changed by the company
+American Water Works,2016,2016,operating_cash_flow,"1,276",Net cash provided by operating activities,"1,289",Net cash provided by operating activities,changed by the company
+American Water Works,2016,2015,investing_cash_flow,"(1,465)",Net cash used in investing activities,"(1,459)",Net cash used in investing activities,changed by the company
+American Water Works,2016,2016,investing_cash_flow,"(1,587)",Net cash used in investing activities,"(1,590)",Net cash used in investing activities,changed by the company
+American Water Works,2016,2015,financing_cash_flow,308,Net cash provided by (used in) financing activities,290,Net cash provided by (used in) financing activities,changed by the company
+American Water Works,2016,2016,financing_cash_flow,341,Net cash provided by (used in) financing activities,328,Net cash provided by (used in) financing activities,changed by the company
+American Water Works,2016,2015,net_change_cash,22,Net increase (decrease) in cash and cash equivalents,26,Net (decrease) increase in cash and cash equivalents and restricted funds,changed by the company
+American Water Works,2016,2016,net_change_cash,30,Net increase (decrease) in cash and cash equivalents,27,Net (decrease) increase in cash and cash equivalents and restricted funds,changed by the company
+American Water Works,2016,2015,cash_begin,23,Cash and cash equivalents at beginning of period,46,Cash and cash equivalents and restricted funds at beginning of period,changed by the company
+American Water Works,2016,2016,cash_begin,45,Cash and cash equivalents at beginning of period,72,Cash and cash equivalents and restricted funds at beginning of period,changed by the company
+American Water Works,2016,2015,cash_end,$45,Cash and cash equivalents at end of period,$72,Cash and cash equivalents and restricted funds at end of period,changed by the company
+American Water Works,2016,2016,cash_end,$75,Cash and cash equivalents at end of period,$99,Cash and cash equivalents and restricted funds at end of period,changed by the company
+American Water Works,2017,2016,operating_income,"1,080",Operating income,"1,085",Operating income,changed by the company
+American Water Works,2017,2017,operating_income,"1,244",Operating income,"1,253",Operating income,changed by the company
+American Water Works,2020,2019,operating_income,"1,170",Operating income,"1,214",Operating income,changed by the company
+American Water Works,2020,2019,interest_expense,(382),"Interest, net",(386),Interest expense,changed by the company
+Microsoft,2015,2015,current_assets,"124,712",Total current assets,"122,797",Total current assets,changed by the company
+Microsoft,2015,2015,total_assets,"$176,223",Total assets,"$174,472",Total assets,changed by the company
+Microsoft,2015,2015,current_liabilities,"49,858",Total current liabilities,"49,647",Total current liabilities,changed by the company
+Microsoft,2015,2015,total_liabilities,"96,140",Total liabilities,"94,389",Total liabilities,changed by the company
+Microsoft,2015,2015,liabilities_and_equity,"$176,223",Total liabilities and stockholders’ equity,"$174,472",Total liabilities and stockholders’ equity,changed by the company
+Microsoft,2016,2016,total_assets,"$193,694",Total assets,"$193,468",Total assets,changed by the company
+Microsoft,2016,2016,long_term_debt,"40,783",Long-term debt,"40,557",Long-term debt,changed by the company
+Microsoft,2016,2016,total_liabilities,"121,697",Total liabilities,"121,471",Total liabilities,changed by the company
+Microsoft,2016,2016,liabilities_and_equity,"$193,694",Total liabilities and stockholders’ equity,"$193,468",Total liabilities and stockholders’ equity,changed by the company
+Microsoft,2017,2017,receivables,"19,792","Accounts receivable, net of allowance for doubtful accounts of $405 and $426","22,431","Accounts receivable, net of allowance for doubtful accounts of $377 and $345",changed by the company
+Microsoft,2017,2017,current_assets,"159,851",Total current assets,"162,696",Total current assets,changed by the company
+Microsoft,2017,2017,total_assets,"$241,086",Total assets,"$250,312",Total assets,changed by the company
+Microsoft,2017,2017,current_liabilities,"64,527",Total current liabilities,"55,745",Total current liabilities,changed by the company
+Microsoft,2017,2017,total_liabilities,"168,692",Total liabilities,"162,601",Total liabilities,changed by the company
+Microsoft,2017,2017,retained_earnings,"2,648",Retained earnings,"17,769",Retained earnings,changed by the company
+Microsoft,2017,2017,equity_parent,"72,394",Total stockholders’ equity,"87,711",Total stockholders’ equity,changed by the company
+Microsoft,2017,2017,equity_total,"72,394",Total stockholders’ equity,"87,711",Total stockholders’ equity,changed by the company
+Microsoft,2017,2017,liabilities_and_equity,"$241,086",Total liabilities and stockholders’ equity,"$250,312",Total liabilities and stockholders’ equity,changed by the company
+Microsoft,2017,2016,revenue,"85,320",Total revenue,"91,154",Total revenue,changed by the company
+Microsoft,2017,2017,revenue,"89,950",Total revenue,"96,571",Total revenue,changed by the company
+Microsoft,2017,2016,gross_profit,"52,540",Gross margin,"58,374",Gross margin,changed by the company
+Microsoft,2017,2017,gross_profit,"55,689",Gross margin,"62,310",Gross margin,changed by the company
+Microsoft,2017,2016,operating_income,"20,182",Operating income,"26,078",Operating income,changed by the company
+Microsoft,2017,2017,operating_income,"22,326",Operating income,"29,025",Operating income,changed by the company
+Microsoft,2017,2016,pretax_income,"19,751",Income before income taxes,"25,639",Income before income taxes,changed by the company
+Microsoft,2017,2017,pretax_income,"23,149",Income before income taxes,"29,901",Income before income taxes,changed by the company
+Microsoft,2017,2016,income_tax,"2,953",Provision for income taxes,"5,100",Provision for income taxes,changed by the company
+Microsoft,2017,2017,income_tax,"1,945",Provision for income taxes,"4,412",Provision for income taxes,changed by the company
+Microsoft,2017,2016,net_income_total,"$16,798",Net income,"$20,539",Net income,changed by the company
+Microsoft,2017,2017,net_income_total,"$21,204",Net income,"$25,489",Net income,changed by the company
+Microsoft,2017,2016,net_income,"$16,798",Net income,"$20,539",Net income,changed by the company
+Microsoft,2017,2017,net_income,"$21,204",Net income,"$25,489",Net income,changed by the company
+Nike,2015,2015,current_assets,"15,976",Total current assets,"15,587",Total current assets,changed by the company
+Nike,2016,2016,total_assets,"$21,396",TOTAL ASSETS,"$21,379",TOTAL ASSETS,changed by the company
+Nike,2016,2016,long_term_debt,"2,010",Long-term debt,"1,993",Long-term debt,changed by the company
+Nike,2016,2016,liabilities_and_equity,"$21,396",TOTAL LIABILITIES AND SHAREHOLDERS’ EQUITY,"$21,379",TOTAL LIABILITIES AND SHAREHOLDERS’ EQUITY,changed by the company
+Nike,2017,2017,retained_earnings,"3,979",Retained earnings,"6,907",Retained earnings,changed by the company
+Nike,2017,2016,financing_cash_flow,"(2,671)",Cash used by financing activities,"(2,974)",Cash used by financing activities,changed by the company
+Nike,2017,2017,financing_cash_flow,"(1,942)",Cash used by financing activities,"(2,148)",Cash used by financing activities,changed by the company
+Oracle,2015,2015,current_assets,"63,183",Total current assets,"62,520",Total current assets,changed by the company
+Oracle,2015,2015,current_liabilities,"15,291",Total current liabilities,"15,206",Total current liabilities,changed by the company
+Oracle,2016,2015,operating_cash_flow,"14,336",Net cash provided by operating activities,"14,580",Net cash provided by operating activities,changed by the company
+Oracle,2016,2016,operating_cash_flow,"13,561",Net cash provided by operating activities,"13,685",Net cash provided by operating activities,changed by the company
+Oracle,2016,2015,financing_cash_flow,"9,850",Net cash (used for) provided by financing activities,"9,606",Net cash provided by (used for) financing activities,changed by the company
+Oracle,2016,2016,financing_cash_flow,"(9,856)",Net cash (used for) provided by financing activities,"(9,980)",Net cash provided by (used for) financing activities,changed by the company
+Oracle,2018,2018,receivables,"5,279",respectively,"5,136",respectively,changed by the company
+Oracle,2018,2018,current_assets,"75,964",Total current assets,"76,159",Total current assets,changed by the company
+Oracle,2018,2018,total_assets,"$137,264",Total assets,"$137,851",Total assets,changed by the company
+Oracle,2018,2018,current_liabilities,"19,195",Total current liabilities,"19,124",Total current liabilities,changed by the company
+Oracle,2018,2018,retained_earnings,"18,412",Retained earnings,"19,111",(Accumulated deficit) retained earnings,changed by the company
+Oracle,2018,2018,equity_parent,"45,726",Total Oracle Corporation stockholders’ equity,"46,372",Total Oracle Corporation stockholders' equity,changed by the company
+Oracle,2018,2018,noncontrolling,498,Noncontrolling interests,501,Noncontrolling interests,changed by the company
+Oracle,2018,2018,equity_total,"46,224",Total equity,"46,873",Total equity,changed by the company
+Oracle,2018,2018,liabilities_and_equity,"$137,264",Total liabilities and equity,"$137,851",Total liabilities and equity,changed by the company
+Oracle,2018,2017,revenue,"37,728",Total revenues,"37,792",Total revenues,changed by the company
+Oracle,2018,2018,revenue,"39,831",Total revenues,"39,383",Total revenues,changed by the company
+Oracle,2018,2017,research,"6,159",Research and development,"6,153",research and development,changed by the company
+Oracle,2018,2018,research,"6,091",Research and development,"6,084",research and development,changed by the company
+Oracle,2018,2017,operating_income,"12,710",Operating income,"12,913",Operating income,changed by the company
+Oracle,2018,2018,operating_income,"13,679",Operating income,"13,264",Operating income,changed by the company
+Oracle,2018,2017,pretax_income,"11,517",Income before provision for income taxes,"11,680",Income before provision for income taxes,changed by the company
+Oracle,2018,2018,pretax_income,"12,891",Income before provision for income taxes,"12,424",Income before provision for income taxes,changed by the company
+Oracle,2018,2017,income_tax,"2,182",Provision for income taxes,"2,228",Provision for income taxes,changed by the company
+Oracle,2018,2018,income_tax,"9,066",Provision for income taxes,"8,837",Provision for income taxes,changed by the company
+Oracle,2018,2017,net_income_total,"$9,335",Net income,"$9,452",Net income,changed by the company
+Oracle,2018,2018,net_income_total,"$3,825",Net income,"$3,587",Net income,changed by the company
+Oracle,2018,2017,net_income_cash_flow,"$9,335",Net income,"$9,452",Net income,changed by the company
+Oracle,2018,2018,net_income_cash_flow,"$3,825",Net income,"$3,587",Net income,changed by the company
+Oracle,2020,2019,income_tax,"1,185",Provision for income taxes,"(1,185)",Benefit from (provision for) income taxes,sign of the tax line
+Oracle,2020,2020,income_tax,"1,928",Provision for income taxes,"(1,928)",Benefit from (provision for) income taxes,sign of the tax line
+Netflix,2017,2016,cost_of_revenue,"6,029,901",Cost of revenues,"6,257,462",Cost of revenues,changed by the company
+Netflix,2017,2017,cost_of_revenue,"7,659,666",Cost of revenues,"8,033,000",Cost of revenues,changed by the company
+Netflix,2017,2016,research,"852,098",Technology and development,"780,232",Technology and development,changed by the company
+Netflix,2017,2017,research,"1,052,778",Technology and development,"953,710",Technology and development,changed by the company
+Netflix,2019,2018,income_tax,"15,216",Provision for (benefit from) income taxes,"(15,216)",Provision for income taxes,sign of the tax line
+Netflix,2019,2019,income_tax,"195,315",Provision for (benefit from) income taxes,"(195,315)",Provision for income taxes,sign of the tax line
+Apple,2015,2015,long_term_debt,"53,463",Long-term debt,"53,329",Long-term debt,changed by the company
+Apple,2015,2015,total_liabilities,"171,124",Total liabilities,"170,990",Total liabilities,changed by the company
+Apple,2017,2017,payables,"$49,049",Accounts payable,"$44,242",Accounts payable,changed by the company
+Apple,2017,2016,operating_cash_flow,"65,824",Cash generated by operating activities,"66,231",Cash generated by operating activities,changed by the company
+Apple,2017,2017,operating_cash_flow,"63,598",Cash generated by operating activities,"64,225",Cash generated by operating activities,changed by the company
+Apple,2017,2016,financing_cash_flow,"(20,483)",Cash used in financing activities,"(20,890)",Cash used in financing activities,changed by the company
+Apple,2017,2017,financing_cash_flow,"(17,347)",Cash used in financing activities,"(17,974)",Cash used in financing activities,changed by the company
+Apple,2018,2018,current_liabilities,"116,866",Total current liabilities,"115,929",Total current liabilities,changed by the company
+AES Corporation,2015,2015,cash,"$1,262",Cash and cash equivalents,"$1,257",Cash and cash equivalents,changed by the company
+AES Corporation,2015,2015,short_term_investments,484,Short-term investments,469,Short-term investments,changed by the company
+AES Corporation,2015,2015,receivables,"2,473","Accounts receivable, net of allowance for doubtful accounts of $95 and $96, respectively","2,302","Accounts receivable, net of allowance for doubtful accounts of $111 and $87, respectively",changed by the company
+AES Corporation,2015,2015,inventories,675,Inventory,671,Inventory,changed by the company
+AES Corporation,2015,2015,current_assets,"6,866",Total current assets,"6,842",Total current assets,changed by the company
+AES Corporation,2015,2015,payables,"$1,721",Accounts payable,"$1,571",Accounts payable,changed by the company
+AES Corporation,2015,2015,current_liabilities,"6,950",Total current liabilities,"6,926",Total current liabilities,changed by the company
+AES Corporation,2015,2014,revenue,"17,146",Total revenue,"16,124",Total revenue,changed by the company
+AES Corporation,2015,2015,revenue,"14,963",Total revenue,"14,155",Total revenue,changed by the company
+AES Corporation,2015,2014,cost_of_revenue,"(14,058)",Total cost of sales,"(13,144)",Total cost of sales,changed by the company
+AES Corporation,2015,2015,cost_of_revenue,"(12,097)",Total cost of sales,"(11,297)",Total cost of sales,changed by the company
+AES Corporation,2015,2014,interest_expense,"(1,471)",Interest expense,"(1,451)",Interest expense,changed by the company
+AES Corporation,2015,2015,interest_expense,"(1,436)",Interest expense,"(1,344)",Interest expense,changed by the company
+AES Corporation,2015,2014,pretax_income,"1,576",INCOME FROM CONTINUING OPERATIONS BEFORE TAXES AND EQUITY IN EARNINGS OF AFFILIATES,"1,443",INCOME FROM CONTINUING OPERATIONS BEFORE TAXES AND EQUITY IN EARNINGS OF AFFILIATES,changed by the company
+AES Corporation,2015,2015,pretax_income,"1,122",INCOME FROM CONTINUING OPERATIONS BEFORE TAXES AND EQUITY IN EARNINGS OF AFFILIATES,"1,154",INCOME FROM CONTINUING OPERATIONS BEFORE TAXES AND EQUITY IN EARNINGS OF AFFILIATES,changed by the company
+AES Corporation,2015,2014,income_tax,(419),Income tax expense,(371),Income tax benefit (expense),changed by the company
+AES Corporation,2015,2015,income_tax,(465),Income tax expense,(472),Income tax benefit (expense),changed by the company
+AES Corporation,2016,2016,cash,"$1,305",Cash and cash equivalents,"$1,244",Cash and cash equivalents,changed by the company
+AES Corporation,2016,2016,short_term_investments,798,Short-term investments,530,Short-term investments,changed by the company
+AES Corporation,2016,2016,receivables,"2,166","Accounts receivable, net of allowance for doubtful accounts of $111 and $87, respectively","1,421","Accounts receivable, net of allowance for doubtful accounts of $10 and $17, respectively",changed by the company
+AES Corporation,2016,2016,inventories,630,Inventory,622,Inventory,changed by the company
+AES Corporation,2016,2016,current_assets,"6,411",Total current assets,"6,416",Total current assets,changed by the company
+AES Corporation,2016,2016,payables,"$1,656",Accounts payable,"$1,238",Accounts payable,changed by the company
+AES Corporation,2016,2016,current_liabilities,"5,272",Total current liabilities,"5,277",Total current liabilities,changed by the company
+AES Corporation,2016,2015,revenue,"14,155",Total revenue,"11,260",Total revenue,changed by the company
+AES Corporation,2016,2016,revenue,"13,586",Total revenue,"10,281",Total revenue,changed by the company
+AES Corporation,2016,2015,cost_of_revenue,"(11,297)",Total cost of sales,"(8,597)",Total cost of sales,changed by the company
+AES Corporation,2016,2016,cost_of_revenue,"(11,153)",Total cost of sales,"(7,901)",Total cost of sales,changed by the company
+AES Corporation,2016,2015,interest_expense,"(1,344)",Interest expense,"(1,145)",Interest expense,changed by the company
+AES Corporation,2016,2016,interest_expense,"(1,431)",Interest expense,"(1,134)",Interest expense,changed by the company
+AES Corporation,2016,2015,pretax_income,"1,154",INCOME FROM CONTINUING OPERATIONS BEFORE TAXES AND EQUITY IN EARNINGS OF AFFILIATES,989,AFFILIATES,changed by the company
+AES Corporation,2016,2016,pretax_income,137,INCOME FROM CONTINUING OPERATIONS BEFORE TAXES AND EQUITY IN EARNINGS OF AFFILIATES,187,AFFILIATES,changed by the company
+AES Corporation,2016,2015,income_tax,(472),Income tax benefit (expense),(412),Income tax expense,changed by the company
+AES Corporation,2016,2016,income_tax,188,Income tax benefit (expense),(32),Income tax expense,changed by the company
+AES Corporation,2017,2016,pretax_income,187,AFFILIATES,(32),Income tax expense,wrong row
+AES Corporation,2017,2017,pretax_income,771,AFFILIATES,(990),Income tax expense,wrong row
+AES Corporation,2017,2016,operating_cash_flow,"2,884",Net cash provided by operating activities,"2,897",Net cash provided by operating activities,changed by the company
+AES Corporation,2017,2017,operating_cash_flow,"2,489",Net cash provided by operating activities,"2,504",Net cash provided by operating activities,changed by the company
+AES Corporation,2017,2016,investing_cash_flow,"(2,108)",Net cash used in investing activities,"(2,136)",Net cash used in investing activities,changed by the company
+AES Corporation,2017,2017,investing_cash_flow,"(2,749)",Net cash used in investing activities,"(2,599)",Net cash used in investing activities,changed by the company
+AES Corporation,2017,2016,fx_effect,9,Effect of exchange rate changes on cash,37,"Effect of exchange rate changes on cash, cash equivalents and restricted cash",changed by the company
+AES Corporation,2017,2017,fx_effect,3,Effect of exchange rate changes on cash,8,"Effect of exchange rate changes on cash, cash equivalents and restricted cash",changed by the company
+AES Corporation,2017,2016,net_change_cash,26,Total increase (decrease) in cash and cash equivalents,9,"Total increase (decrease) in cash, cash equivalents and restricted cash",changed by the company
+AES Corporation,2017,2017,net_change_cash,(295),Total increase (decrease) in cash and cash equivalents,(172),"Total increase (decrease) in cash, cash equivalents and restricted cash",changed by the company
+AES Corporation,2020,2019,pretax_income,(352),Income tax expense,"1,001",INCOME (LOSS) FROM CONTINUING OPERATIONS BEFORE TAXES AND EQUITY IN EARNINGS OF AFFILIATES,wrong row
+AES Corporation,2020,2020,pretax_income,(216),Income tax expense,488,INCOME (LOSS) FROM CONTINUING OPERATIONS BEFORE TAXES AND EQUITY IN EARNINGS OF AFFILIATES,wrong row

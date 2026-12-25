@@ -1,0 +1,81 @@
+{
+ "freeze": "freeze-1",
+ "reports": 128,
+ "three_statements_found": 0.875,
+ "figures_main_year": 4115,
+ "accepted_share": 0.9385176184690158,
+ "gold": {
+  "outcomes": {
+   "right and accepted": 469,
+   "rightly absent": 101,
+   "missed": 74,
+   "right, to review": 23,
+   "SILENT ERROR": 4,
+   "wrong, to review": 1
+  },
+  "accepted": 473,
+  "silent_error_rate": 0.008456659619450317,
+  "silent_error_interval": [
+   0.0033,
+   0.0215
+  ],
+  "gold_figures": 570,
+  "right_and_accepted_rate": 0.8228070175438597,
+  "silent_errors_detail": {
+   "wrong row": [
+    "Boeing cost of revenue",
+    "Verizon receivables"
+   ],
+   "cost stored with a minus sign": [
+    "Boeing research",
+    "Lockheed Martin cost of revenue"
+   ]
+  }
+ },
+ "contradictions": {
+  "pairs": 5208,
+  "different": 369,
+  "causes": {
+   "changed by the company": 356,
+   "wrong row": 9,
+   "sign of the tax line": 4
+  }
+ },
+ "planted": {
+  "a digit lost": {
+   "mean": 0.0027,
+   "sum": 4,
+   "count": 1482
+  },
+  "one wrong digit": {
+   "mean": 0.1877,
+   "sum": 286,
+   "count": 1524
+  },
+  "sign lost": {
+   "mean": 0.3376,
+   "sum": 53,
+   "count": 157
+  },
+  "the other year": {
+   "mean": 0.0197,
+   "sum": 30,
+   "count": 1522
+  },
+  "the row below": {
+   "mean": 0.1784,
+   "sum": 261,
+   "count": 1463
+  },
+  "two digits swapped": {
+   "mean": 0.0637,
+   "sum": 96,
+   "count": 1506
+  },
+  "unit of the page": {
+   "mean": 0.0276,
+   "sum": 7,
+   "count": 254
+  }
+ }
+}
