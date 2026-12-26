@@ -9,14 +9,15 @@ import pandas as pd
 
 from mizania.ask.plan import compute
 from mizania.config import EVIDENCE, ROOT
-from mizania.corpus import judged
 from mizania.source import fetch
 from mizania.study.pipeline import GROUPS, readings
 
 SCALES = {"millions": 1e6, "billions": 1e9, "units": 1.0}
 PUBLISHED = {
-    "gpt-4-1106-preview_closedBook": "GPT-4 Turbo, no document", "gpt-4-1106-preview_sharedStore": "GPT-4 Turbo, search in all reports",
-    "gpt-4-1106-preview_singleStore": "GPT-4 Turbo, search in the right report", "gpt-4-1106-preview_inContext_reverse": "GPT-4 Turbo, whole report given",
+    "gpt-4-1106-preview_closedBook": "GPT-4 Turbo, no document",
+    "gpt-4-1106-preview_sharedStore": "GPT-4 Turbo, search in all reports",
+    "gpt-4-1106-preview_singleStore": "GPT-4 Turbo, search in the right report",
+    "gpt-4-1106-preview_inContext_reverse": "GPT-4 Turbo, whole report given",
     "gpt-4-1106-preview_oracle": "GPT-4 Turbo, right pages given", "claude-2_inContext_reverse": "Claude 2, whole report given",
     "llama2_singleStore": "Llama 2, search in the right report"}
 
@@ -29,6 +30,14 @@ def number(text: str) -> float | None:
     raw = match.group(0)
     value = float(re.sub(r"[^\d.]", "", raw).rstrip("."))
     return -value if "-" in raw or raw.startswith("(") else value
+
+
+def agrees(value: float, gold: float, decimals: int) -> bool:
+    """Within one unit of the last digit asked for; or equal once rounded like the published answer ('$8.70' for 8.738 billion)."""
+    if abs(round(value, decimals) - gold) <= 1.01 * 10.0**-decimals:
+        return True
+    printed = len(f"{gold:.6f}".rstrip("0").partition(".")[2])
+    return printed > 0 and round(value, printed) == gold
 
 
 def facts_by_document() -> dict[str, dict]:
@@ -69,10 +78,10 @@ def run() -> pd.DataFrame:
         answer = compute(plan["formula"], facts[q["doc_name"]], plan["unit"])
         value = None if answer.value is None else round(answer.value / SCALES.get(plan.get("scale", "units"), 1.0), plan["decimals"])
         gold = number(q["answer"])
-        step = 10.0 ** -plan["decimals"]
-        right = value is not None and gold is not None and abs(value - gold) <= 1.01 * step
-        rows.append({"id": q["financebench_id"], "document": q["doc_name"], "question": q["question"], "formula": plan["formula"], "unit": plan["unit"],
-                     "status": answer.status, "value": value, "published_answer": q["answer"], "right": right, "note": answer.note,
+        right = value is not None and gold is not None and agrees(answer.value / SCALES.get(plan.get("scale", "units"), 1.0), gold,
+                                                                       plan["decimals"])
+        rows.append({"id": q["financebench_id"], "document": q["doc_name"], "question": q["question"], "formula": plan["formula"],
+                     "unit": plan["unit"], "status": answer.status, "value": value, "published_answer": q["answer"], "right": right, "note": answer.note,
                      "missing": "; ".join(answer.missing), "pages": ", ".join(str(p) for p in sorted({v.fact.page for v in answer.used}))})
     table = pd.DataFrame(rows)
     (EVIDENCE / "final").mkdir(parents=True, exist_ok=True)

@@ -225,7 +225,7 @@ cash_flow:
     names: {en: Change in cash, fr: Variation de trésorerie}
     patterns:
       - ^(net)?(increase|decrease|change|increasedecrease|decreaseincrease|changes)(in|of)?.*cash.*$|^(total)?(increase|decrease|increasedecrease|decreaseincrease)incash.*$
-      - ^cash(andcash)?equivalents(increase|decrease|increasedecrease|decreaseincrease)$
+      - ^cash(andcash|and)?equivalents(increase|decrease|increasedecrease|decreaseincrease)$
       - ^net(increase|decrease|increasedecrease|decreaseincrease)((for|during)the(year|period))?$
       - ^variation.*tresorerie.*$|^totaldesfluxdetresorerie.*$
     not: effect|operating|heldforsale|assetsof|discontinued|^(net)?(increases?|decreases?|changes?)+inrestricted|bookoverdraft

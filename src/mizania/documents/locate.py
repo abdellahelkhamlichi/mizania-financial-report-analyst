@@ -81,8 +81,9 @@ def locate(texts: dict[int, str]) -> dict[str, Found]:
         candidates[statement] = good or [(0.0, None)]
     trios = sorted(product(*candidates.values()), key=_trio, reverse=True)
     limit = _trio(trios[0])[0] - 1.5                                 # a report can also hold the statements of a joint venture, further on
-    best = min((t for t in trios if _trio(t)[0] >= limit and all(p for _, p in t) == all(p for _, p in trios[0])),
-               key=lambda t: (min((p for _, p in t if p), default=0), -_trio(t)[0]))
+    close = [t for t in trios if _trio(t)[0] >= limit and _spread(t) <= _spread(trios[0]) + 1
+             and all(p for _, p in t) == all(p for _, p in trios[0])]
+    best = min(close, key=lambda t: (min((p for _, p in t if p), default=0), -_trio(t)[0]))
     found = {}
     for statement, (value, page) in zip(STATEMENTS, best, strict=True):
         if page is None:
@@ -108,10 +109,13 @@ def _score_with_next(statement: str, page: int, texts: dict[int, str]) -> float:
     return score(statement, texts[page] + "\n" + after) if all(heads) else 0.0
 
 
-def _trio(trio) -> tuple[float, int]:
+def _spread(trio) -> int:
     pages = [p for _, p in trio if p is not None]
-    spread = max(pages) - min(pages) if pages else 0
-    return sum(v for v, _ in trio) - 0.12 * spread, -min(pages, default=0)
+    return max(pages) - min(pages) if pages else 0
+
+
+def _trio(trio) -> tuple[float, int]:
+    return sum(v for v, _ in trio) - 0.12 * _spread(trio), -min((p for _, p in trio if p is not None), default=0)
 
 
 def statements(document: Document) -> dict[str, Found]:

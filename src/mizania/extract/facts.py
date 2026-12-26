@@ -93,9 +93,8 @@ def rivals(name: str, rows: list[Row], year: int) -> int:
 
 @lru_cache(maxsize=100_000)
 def _speaks_for_itself(name: str, key: str) -> bool:
-    """'Income tax expense' is a full name: the unfinished line above it belongs to something else."""
-    spec = fields()[name]
-    return any(p.match(key) for f in fields().values() if f.statement == spec.statement and f.name != name for p in f.patterns)
+    """'Income tax expense' is a full name: the line above it is a heading, or the end of something else."""
+    return any(p.match(key) for f in fields().values() if f.name != name for p in f.patterns)
 
 
 def matches(spec, pattern, row: Row) -> bool:
@@ -110,7 +109,5 @@ def _matches(name: str, pattern: re.Pattern, label: str, above: str) -> bool:
     if bare != label:
         options.append(squash(bare))
     if above and not _speaks_for_itself(name, key):
-        heading = squash(above)
-        if not pattern.match(heading):                               # a complete name above is a heading, not the start of this label
-            options.append(squash(above + label))
+        options.append(squash(above + label))
     return any(o and pattern.match(o) and not (spec.reject and spec.reject.search(o)) for o in options)

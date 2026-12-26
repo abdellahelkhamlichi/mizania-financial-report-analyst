@@ -1,0 +1,81 @@
+{
+ "reports": 94,
+ "pages": 13683,
+ "companies": 83,
+ "three_statements_found": 0.9680851063829787,
+ "figures": 7798,
+ "figures_main_year": 3035,
+ "accepted_share": 0.9634266886326195,
+ "contradictions": {
+  "pairs": 583,
+  "different": 9
+ },
+ "planted": {
+  "all": 5766,
+  "accepted_all": 0.009365244536940686,
+  "off_by_one_apart": 5722,
+  "accepted_off_by_one_apart": 0.0031457532331352674,
+  "by_kind": {
+   "a digit lost": {
+    "mean": 0.0009,
+    "sum": 1,
+    "count": 1073
+   },
+   "one wrong digit": {
+    "mean": 0.0048,
+    "sum": 5,
+    "count": 1051
+   },
+   "sign lost": {
+    "mean": 0.0093,
+    "sum": 2,
+    "count": 216
+   },
+   "the other year": {
+    "mean": 0.0028,
+    "sum": 3,
+    "count": 1083
+   },
+   "the row below": {
+    "mean": 0.0048,
+    "sum": 5,
+    "count": 1031
+   },
+   "two digits swapped": {
+    "mean": 0.0018,
+    "sum": 2,
+    "count": 1086
+   },
+   "unit of the page": {
+    "mean": 0.0,
+    "sum": 0,
+    "count": 182
+   }
+  }
+ },
+ "doubts": {
+  "no witness": 58,
+  "another line has the same kind of name and another figure": 28,
+  "fails: Total assets equal total liabilities plus total equity": 15,
+  "moved more than 20 times in one year": 4,
+  "fails: Revenue minus cost of revenue gives gross profit": 3,
+  "current_liabilities is larger than liabilities_and_equity": 2,
+  "there are minority interests, but the shareholders' part of net income was not found": 1
+ },
+ "gold": {
+  "outcomes": {
+   "right and accepted": 392,
+   "rightly absent": 88,
+   "missed": 17,
+   "right, to review": 7
+  },
+  "accepted": 392,
+  "silent_error_rate": 0.0,
+  "silent_error_interval": [
+   0.0,
+   0.0097
+  ],
+  "gold_figures": 416,
+  "right_and_accepted_rate": 0.9423076923076923
+ }
+}

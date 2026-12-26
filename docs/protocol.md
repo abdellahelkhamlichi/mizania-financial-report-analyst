@@ -110,3 +110,12 @@ company counts as 1. Only ratios that an annual report can give are used, so the
 
 Expectations: the boosted trees beat Altman's Z'' on the test years, with an interval of the difference in AUC above zero; the mean
 probability stays within a factor of 1.5 of the observed rate.
+
+---
+
+# Revenue forecast
+
+Written before the forecast was computed on the last years. Same file, same cuts as the distress model: the model learns on answers known in
+2011 at the latest, its interval is corrected on the answers of 2012 to 2014, and the answers of 2015 to 2018 are used once. It must beat
+three free answers: the same revenue as this year, the usual growth of the company, and that growth pulled toward the average.
+Expectation: a small gain, 10% at best on the mean error, and an interval that holds 90% within 3 points.

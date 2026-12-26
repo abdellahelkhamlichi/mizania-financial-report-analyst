@@ -1,0 +1,76 @@
+{
+ "identities": {
+  "revenue - cost of revenue = gross profit": {
+   "as published": 0.5592,
+   "repaired": 1.0
+  },
+  "EBITDA - depreciation = EBIT": {
+   "as published": 0.5572,
+   "repaired": 1.0
+  },
+  "net sales - operating expenses = EBITDA": {
+   "as published": 0.5653,
+   "repaired": 0.9999
+  }
+ },
+ "rows": 78682,
+ "companies": 8971,
+ "failures": 609,
+ "chosen": {
+  "num_leaves": 15,
+  "min_data_in_leaf": 400,
+  "rounds": 190
+ },
+ "validation": {
+  "rows": 10473,
+  "failures": 87,
+  "Altman Z''": {
+   "auc": 0.788010385333041,
+   "average_precision": 0.019675956775329722,
+   "found_in_top_5pct": 0.11494252873563218
+  },
+  "logistic regression": {
+   "auc": 0.8277732402814576,
+   "average_precision": 0.034568150622047614,
+   "found_in_top_5pct": 0.26436781609195403
+  },
+  "gradient boosting": {
+   "auc": 0.8934706534658724,
+   "average_precision": 0.2046235252582099,
+   "found_in_top_5pct": 0.5517241379310345
+  },
+  "mean_probability": 0.008302686085463612,
+  "observed_rate": 0.008307075336579777,
+  "auc_gain_over_altman": [
+   0.0702,
+   0.1048,
+   0.1492
+  ]
+ },
+ "test": {
+  "rows": 12282,
+  "failures": 119,
+  "Altman Z''": {
+   "auc": 0.7722704966225575,
+   "average_precision": 0.024074757468862156,
+   "found_in_top_5pct": 0.09243697478991597
+  },
+  "logistic regression": {
+   "auc": 0.8242762697449282,
+   "average_precision": 0.04573590953545401,
+   "found_in_top_5pct": 0.29411764705882354
+  },
+  "gradient boosting": {
+   "auc": 0.8830880539340623,
+   "average_precision": 0.17306915260772202,
+   "found_in_top_5pct": 0.48739495798319327
+  },
+  "mean_probability": 0.009614710139650191,
+  "observed_rate": 0.009688975736850675,
+  "auc_gain_over_altman": [
+   0.0773,
+   0.1103,
+   0.15
+  ]
+ }
+}
