@@ -36,7 +36,7 @@ Or `docker compose up`, then open http://localhost:8080 for the page and http://
 
 | Route | What it does |
 |---|---|
-| `POST /v1/documents` | Upload a PDF. Statements are located, read and checked in about a second |
+| `POST /v1/documents` | Upload a PDF. Statements are located, read and checked in one to three seconds |
 | `GET /v1/documents/{id}/facts?status=to_review` | Figures with page, row, box, witnesses and doubts |
 | `POST /v1/documents/{id}/facts/{field}/{year}/review` | Decision of a person. The figure of the machine is kept beside it |
 | `POST /v1/documents/{id}/ask` | A question or a formula. Answer, formula, figures used, pages; or "absent" |
