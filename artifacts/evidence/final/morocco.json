@@ -1,0 +1,20 @@
+{
+ "Cosumar": {
+  "figures": 29,
+  "accepted": 21,
+  "altman": 3.889481333407205,
+  "zone": "safe"
+ },
+ "Maroc Telecom": {
+  "figures": 28,
+  "accepted": 22,
+  "altman": -1.4912847106873528,
+  "zone": "danger"
+ },
+ "OCP": {
+  "figures": 27,
+  "accepted": 19,
+  "altman": 2.7720376312160515,
+  "zone": "safe"
+ }
+}

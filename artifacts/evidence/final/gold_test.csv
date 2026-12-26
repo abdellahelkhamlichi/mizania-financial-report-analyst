@@ -516,7 +516,7 @@ ORACLE_2022_10K,net_income_total,right and accepted,6717000000.0,6717000000.0,Ne
 ORACLE_2022_10K,net_income,"right, to review",6717000000.0,6717000000.0,Net income,69.0,adds up to: Net income,"there are minority interests, but the shareholders' part of net income was not found"
 ORACLE_2022_10K,cash,right and accepted,21383000000.0,21383000000.0,Cash and cash equivalents,68.0,adds up to: Total current assets | Cash is the same in the balance sheet and the cash flow statement,
 ORACLE_2022_10K,short_term_investments,right and accepted,519000000.0,519000000.0,Marketable securities,68.0,adds up to: Total current assets,
-ORACLE_2022_10K,receivables,missed,,,,,,
+ORACLE_2022_10K,receivables,right and accepted,5953000000.0,5953000000.0,respectively,68.0,adds up to: Total current assets,
 ORACLE_2022_10K,inventories,rightly absent,,,,,,
 ORACLE_2022_10K,current_assets,right and accepted,31633000000.0,31633000000.0,Total current assets,68.0,adds up to: Total current assets,
 ORACLE_2022_10K,ppe_net,right and accepted,9716000000.0,9716000000.0,"Property, plant and equipment, net",68.0,adds up to: Total non-current assets,

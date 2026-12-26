@@ -8,6 +8,7 @@ import re
 import pandas as pd
 
 from mizania.ask.plan import compute
+from mizania.ask.planner import recognise
 from mizania.config import EVIDENCE, ROOT
 from mizania.source import fetch
 from mizania.study.pipeline import GROUPS, readings
@@ -80,8 +81,13 @@ def run() -> pd.DataFrame:
         gold = number(q["answer"])
         right = value is not None and gold is not None and agrees(answer.value / SCALES.get(plan.get("scale", "units"), 1.0), gold,
                                                                        plan["decimals"])
+        known = recognise(q["question"])                             # the planner without any model, on the same question
+        alone = compute(known.formula, facts[q["doc_name"]], known.unit) if known else None
+        by_rules = bool(alone and alone.value is not None and gold is not None
+                        and agrees(alone.value / SCALES.get(plan.get("scale", "units"), 1.0), gold, plan["decimals"]))
         rows.append({"id": q["financebench_id"], "document": q["doc_name"], "question": q["question"], "formula": plan["formula"],
-                     "unit": plan["unit"], "status": answer.status, "value": value, "published_answer": q["answer"], "right": right, "note": answer.note,
+                     "unit": plan["unit"], "status": answer.status, "value": value, "published_answer": q["answer"], "right": right,
+                     "right_by_known_ratios": by_rules, "note": answer.note,
                      "missing": "; ".join(answer.missing), "pages": ", ".join(str(p) for p in sorted({v.fact.page for v in answer.used}))})
     table = pd.DataFrame(rows)
     (EVIDENCE / "final").mkdir(parents=True, exist_ok=True)

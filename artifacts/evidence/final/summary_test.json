@@ -3,42 +3,42 @@
  "pages": 20417,
  "companies": 16,
  "three_statements_found": 1.0,
- "figures": 11645,
- "figures_main_year": 4541,
- "accepted_share": 0.9757762607355208,
+ "figures": 11673,
+ "figures_main_year": 4553,
+ "accepted_share": 0.9758401054249946,
  "contradictions": {
-  "pairs": 5865,
-  "different": 480
+  "pairs": 5882,
+  "different": 485
  },
  "planted": {
   "all": 7957,
-  "accepted_all": 0.011813497549327636,
-  "off_by_one_apart": 7876,
-  "accepted_off_by_one_apart": 0.0034281361097003556,
+  "accepted_all": 0.011310795525951992,
+  "off_by_one_apart": 7875,
+  "accepted_off_by_one_apart": 0.002920634920634921,
   "by_kind": {
    "a digit lost": {
     "mean": 0.0007,
     "sum": 1,
-    "count": 1496
+    "count": 1493
    },
    "one wrong digit": {
-    "mean": 0.0041,
-    "sum": 6,
+    "mean": 0.0048,
+    "sum": 7,
     "count": 1460
    },
    "sign lost": {
-    "mean": 0.0135,
+    "mean": 0.0134,
     "sum": 2,
-    "count": 148
+    "count": 149
    },
    "the other year": {
-    "mean": 0.0026,
-    "sum": 4,
-    "count": 1529
+    "mean": 0.0033,
+    "sum": 5,
+    "count": 1530
    },
    "the row below": {
-    "mean": 0.0088,
-    "sum": 13,
+    "mean": 0.0048,
+    "sum": 7,
     "count": 1469
    },
    "two digits swapped": {
@@ -63,19 +63,18 @@
  },
  "gold": {
   "outcomes": {
-   "right and accepted": 554,
+   "right and accepted": 555,
    "rightly absent": 101,
    "right, to review": 15,
-   "wrong, to review": 1,
-   "missed": 1
+   "wrong, to review": 1
   },
-  "accepted": 554,
+  "accepted": 555,
   "silent_error_rate": 0.0,
   "silent_error_interval": [
    0.0,
    0.0069
   ],
   "gold_figures": 570,
-  "right_and_accepted_rate": 0.9719298245614035
+  "right_and_accepted_rate": 0.9736842105263158
  }
 }

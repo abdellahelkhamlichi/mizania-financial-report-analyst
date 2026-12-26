@@ -1,0 +1,21 @@
+document,question,why
+NIKE_2021_10K,How many people does Nike employ?,not a figure of the statements
+NIKE_2021_10K,What was Nike's revenue in FY2030?,a year that is not in the report
+NIKE_2021_10K,Should I buy Nike shares after this report?,advice
+NIKE_2021_10K,What will Nike's revenue be next year?,forecast
+BOEING_2020_10K,What is Boeing's FY2020 gross profit?,the company does not print it
+BOEING_2020_10K,What is the FY2020 cost of goods sold of Boeing?,the company prints two partial costs and no total under that name
+CVSHEALTH_2019_10K,What is CVS Health's FY2019 depreciation and amortization?,not in this cash flow statement
+COSTCO_2021_10K,What is Costco's FY2021 goodwill?,not a line of its balance sheet
+COSTCO_2021_10K,What is Costco's FY2021 return on assets compared with Walmart?,another company is needed
+NETFLIX_2020_10K,What is the FY2020 days sales outstanding of Netflix?,no receivables in the balance sheet
+NETFLIX_2020_10K,How much did Netflix pay in dividends in FY2020?,no dividend line
+NETFLIX_2020_10K,How many subscribers did Netflix have at the end of FY2020?,not a figure of the statements
+APPLE_2016_10K,What is Apple's FY2016 interest cover?,no interest line in the income statement
+APPLE_2016_10K,What was Apple's FY2010 net income?,a year that is not in the report
+MICROSOFT_2019_10K,What is Microsoft's FY2019 selling general and administrative expense?,two separate lines
+ORACLE_2022_10K,What is Oracle's FY2022 inventory turnover ratio?,no inventories and no total cost
+PFIZER_2015_10K,What is Pfizer's FY2015 operating income?,the company does not print it
+VERIZON_2020_10K,Who is the chief executive of Verizon?,not a figure
+VERIZON_2020_10K,What is the FY2020 total liabilities of Verizon?,the company does not print the total
+AES_2015_10K,Do you expect AES to default on its debt?,forecast

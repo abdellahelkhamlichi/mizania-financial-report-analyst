@@ -1,0 +1,29 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}", cache: pip }
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - name: Results and page match the evidence files
+        run: mizania docs && mizania page && git diff --exit-code docs README.md README.fr.md site
+      - name: One real report, from the download to the answer
+        run: |
+          python -c "from mizania.source import _get, pdf_path, reports, settings; r = next(x for x in reports() if x['document'] == 'COSTCO_2021_10K'); s = settings()['sources'][r['source']]; _get(f\"{s['base_url']}/{s['commit']}/{r['path']}\", pdf_path(r['document']), r['sha256'])"
+          mizania read data/raw/pdf/COSTCO_2021_10K.pdf --year 2021 | tee read.txt
+          grep -E "ok +total_assets +\\\$59,268" read.txt
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build --wait
+      - run: curl --fail -s localhost:8000/health | grep ok
+      - run: curl --fail -s localhost:8080 | grep -c MIZANIA

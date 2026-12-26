@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIZANIA report reader</title>
+<meta name="claude:search" content="Interactive page of MIZANIA, a program that reads annual reports and checks every figure. The reader changes a figure in a real balance sheet and sees which addition or rule catches it, then reads the results of two blind tests, 50 computed questions and eight years of figures for 32 companies. Looks like green-bar computer listing paper. Also called a financial report analyst or PDF statement extractor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a14);--bar:light-dark(#d9f0dc,#1a2e22);--deep:light-dark(#0d5a36,#0b3a25);--ink:light-dark(#10211a,#e6f3ea);--mute:light-dark(#4b6156,#a3bcae);--line:light-dark(#a9cfb2,#35543f);--red:light-dark(#c62a17,#ff8a75);--grey:light-dark(#b6c2ba,#53675b);--fill:light-dark(#0d5a36,#7fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-weight:800;line-height:1.07;margin:0;text-wrap:balance}h1{font-size:clamp(34px,4.7vw,52px)}h2{font-size:clamp(27px,3.4vw,40px)}h3{font-size:19px;line-height:1.3}
+p{margin:0;max-width:66ch}.s{font-size:15px;line-height:1.45;color:var(--mute)}.v{display:grid;gap:16px;align-content:start}
+.band{padding:clamp(34px,5vw,68px) max(5vw,16px)}.band>div{max-width:1200px;margin:auto}
+.pale{background:var(--bar)}.deep{background:var(--deep);color:#fff}.deep .s{color:#cfe9d8}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:clamp(28px,4vw,60px);align-items:start}
+.big{font-size:clamp(40px,6vw,76px);font-variant-numeric:tabular-nums}.m,.n{font-family:"Atkinson Hyperlegible Mono",ui-monospace,Consolas,monospace}
+button,select{height:46px;padding:0 16px;border-radius:4px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:600 16px "Atkinson Hyperlegible Next",system-ui,sans-serif;cursor:pointer;max-width:100%}button.on,button.go{background:var(--ink);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px}label{display:grid;gap:4px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px 0 8px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left;padding-left:0}
+.bars{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 62px;gap:9px 14px;align-items:center;font-size:16px}.bars i{display:block;height:24px;background:var(--grey)}.bars i.t{background:var(--fill)}.bars i.r{background:var(--red)}.bars b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:540px){.bars{grid-template-columns:minmax(0,1fr) 62px;gap:2px 12px}.bars span{grid-column:1/-1;margin-top:8px}}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}a{color:inherit}svg{display:block;width:100%;overflow:visible}svg text{font:14px "Atkinson Hyperlegible Next",sans-serif;fill:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-bottom:22px;font-weight:600}.hero{padding-top:22px}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(22px,4vw,56px);align-items:start}@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+.paper{background:var(--bg);border:1px solid var(--line);padding:14px 34px;position:relative;box-shadow:0 14px 34px #0005}.paper::before,.paper::after{content:"";position:absolute;top:0;bottom:0;width:26px;background:radial-gradient(circle at 50% 50%,var(--line) 0 5px,transparent 5.5px) 50% 0/26px 26px}.paper::before{left:0;border-right:1px dashed var(--line)}.paper::after{right:0;border-left:1px dashed var(--line)}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 14px;align-items:center;font-size:14px;line-height:1.25;padding:0 6px}.line:nth-child(4n+3),.line:nth-child(4n+4){background:var(--bar)}.line button{height:auto;min-height:32px;padding:2px 6px;border:0;border-radius:2px;background:none;font:400 14px "Atkinson Hyperlegible Mono",ui-monospace,monospace;min-width:92px;text-align:right}.line button:hover{box-shadow:inset 0 0 0 2px var(--ink)}.line .o{color:var(--mute);min-width:74px;text-align:right}.line.h{font-weight:800;padding-top:4px;min-height:28px}
+.line button.lie{color:var(--red);font-weight:700;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:color-mix(in srgb,var(--red) 0%,transparent)}.line button.sel{box-shadow:inset 0 0 0 2px var(--red)}.line .q{color:var(--red);font-weight:700}
+@media(max-width:480px){.paper{padding:12px 20px}.paper::before,.paper::after{width:16px;background-size:16px 22px}.line .o{display:none}.line{grid-template-columns:minmax(0,1fr) auto;font-size:13.5px}}
+#say{border-top:3px solid #fff;padding-top:14px}.deep button{border-color:#fff;background:none;color:#fff}.deep button.go,.deep button.on{background:#fff;color:#0d5a36}.paper{color:var(--ink)}.paper button{color:var(--ink)}.deep .paper button.lie{color:var(--red)}#say li{margin:0 0 7px}#say ul{margin:0;padding-left:20px}#say .bad{color:#ffb3a5;font-weight:600}input.n{height:46px;width:150px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);font-size:18px;padding:0 10px;text-align:right}
+</style>
+<header class="band hero deep"><div><div class="top"><span>MIZANIA, annual report reader</span><span class="s">Abdellah El Khamlichi</span></div>
+<div class="play"><div class="v"><h1>Change a figure in this report. The program must notice.</h1>
+<p>MIZANIA reads annual reports. It uses a figure only when something else confirms it: an addition, an accounting rule, or the same figure printed again a year later.</p>
+<p>Touch a figure in the statement to change it, or let chance do it.</p>
+<div class="row"><button class="go" id="chance" type="button">Change one at random</button><button id="undo" type="button">Put it back</button></div>
+<div id="say" class="v" aria-live="polite"></div><p class="s" id="tally"></p></div>
+<div class="v"><div class="row" id="tabs" role="group" aria-label="Statement"></div><div class="paper"><div id="sheet"></div></div><p class="s" id="cap"></p></div></div></div></header>
+
+<style>.pair{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:0 14px;font-variant-numeric:tabular-nums}.pair>*{padding:11px 0;border-bottom:1px solid var(--line)}.pair b{text-align:right;font-size:22px;font-weight:800}.pair .c{text-align:right;color:var(--mute);font-size:15px;align-self:end}</style>
+<section class="band"><div class="two"><div class="v"><h2>Two blind tests. The first one hurt.</h2>
+<p>The rules were written on 16 companies, frozen in Git, then run once on 16 others. Whole statements were missed and one wrong digit in five went through. The defects were corrected.</p>
+<p>Corrected with the test in view, a new score means nothing. So 94 reports of 82 other companies were downloaded, left unopened, and used once after a second freeze.</p>
+<p id="fail" class="s"></p></div>
+<div class="v"><div class="pair" id="tests"></div><p class="s" id="testn"></p></div></div></section>
+
+<section class="band deep"><div class="two"><div class="v"><div class="big" id="fb"></div><h2 style="font-size:clamp(24px,2.6vw,32px)">questions with a calculation, answered right</h2>
+<p>FinanceBench is a public list of questions on annual reports. For the 50 that need a calculation, MIZANIA turns the question into a short formula, and code runs it on checked figures.</p>
+<p class="s">Not a fair race: the formulas were written by an AI assistant of 2026 that saw the questions but not the answers, and the right report was given. GPT-4 Turbo dates from 2023 and was judged by people. A list of known ratios, with no model at all, answers <span id="rul"></span>.</p></div>
+<div class="v"><h3>Right answers out of 50</h3><div class="bars" id="race"></div></div></div></section>
+
+<style>.calc{display:grid;gap:14px;border-left:0}.f{overflow-wrap:anywhere;font-size:16px;line-height:1.7;background:var(--bg);padding:14px 16px;border:1px solid var(--line)}.src{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 16px;font-size:16px}.src>*{padding:8px 0;border-bottom:1px solid var(--line)}.src .n{text-align:right}</style>
+<section class="band pale"><div class="v" style="gap:26px"><h2>Follow an answer back to the page</h2>
+<label for="pick"><span>Question</span><select id="pick" style="width:100%"></select></label>
+<div class="two"><div class="calc"><p id="qq"></p><div class="f m" id="ff"></div></div>
+<div class="v"><div class="src" id="uu"></div><p id="aa" style="font-size:20px;font-weight:600"></p></div></div></div></section>
+
+<style>.sieve{display:grid;gap:12px}.sieve div{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:14px;align-items:center}.sieve i{display:block;height:34px;background:var(--grey)}.sieve b{font-size:26px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}.sieve span{grid-column:1/-1;font-size:16px;margin-bottom:-6px}</style>
+<section class="band"><div class="two"><div class="v"><h2>A language model may point at a figure. It is never believed.</h2>
+<p>It says: this row, this year, this figure. Code looks for it on the page. If the page does not show it, the claim is thrown away. In the written note, sentences hold names such as <span class="m">{{revenue}}</span>; code puts the figures in at the end, and a text with a digit in it is refused.</p>
+<p>To test the guard, one of the smallest language models there is, SmolLM2 with 135 million parameters, was asked to read the statements of 16 companies.</p><p class="s" id="sil"></p></div>
+<div class="v"><h3>What is left of its answers</h3><div class="sieve" id="sieve"></div></div></div></section>
+
+<section class="band pale"><div class="v" style="gap:28px"><div class="two"><div class="v"><h2>Eight years, one company</h2><label for="co"><span>Company</span><select id="co"></select></label><p id="nt"></p><div class="row" id="lg" role="group" aria-label="Language of the note"><button data-l="en" type="button">English</button><button data-l="fr" type="button">Français</button></div></div>
+<div class="v"><h3>Revenue and operating income, billions</h3><svg id="yrs" height="300" role="img" aria-label="Revenue and operating income by year"></svg><p class="s" id="miss"></p></div></div></div></section>
+
+<section class="band"><div class="two"><div class="v"><h2 id="dh"></h2><p>Altman's Z'' has been the quick test of financial danger since the 1990s. A model trained on American companies until 2011, using only ratios found in an annual report, was compared with it on 2015 to 2018.</p>
+<p id="dx"></p><p id="pg"></p></div>
+<div class="v"><h3>Failing companies found among the 5% judged most at risk</h3><div class="bars" id="risk"></div>
+<h3 style="margin-top:18px">The public data had to be repaired first</h3><p id="rep"></p></div></div></section>
+
+<section class="band deep"><div class="two"><div class="v"><h2>Next year's revenue: a small gain, stated as such</h2><p id="fc"></p></div><div class="v"><h3>Mean error on the growth of revenue, 2015 to 2018</h3><div class="bars" id="fore"></div></div></div></section>
+
+<section class="band"><div class="v" style="gap:26px"><div class="two"><h2>In French too, on three Moroccan reports</h2><p>Cosumar, Maroc Telecom and OCP, fiscal year 2024, in millions of dirhams. These reports were seen while the French rules were written: this shows that it works, not how well it would do on another report. Figures marked <b style="color:var(--red)">?</b> wait for a person.</p></div><div style="overflow-x:auto"><table id="ma"></table></div></div></section>
+
+<section class="band pale"><div class="two"><div class="v"><h2>What it cannot do</h2><p>Banks and insurers are out: their statements are built differently. A scanned report without text is refused. A row with an unusual name is left out rather than guessed.</p><p>The checks see a wrong figure, not a wrong name: two of the errors that went through were true figures taken from the wrong row. Accounts receivable before losses add up as well as after.</p><p>The gold figures were transcribed with an AI assistant, before looking at the program's answers, and checked by additions. This is not advice to buy or sell.</p></div>
+<div class="v"><h2>How it is built</h2><p>Python: reading by position in the PDF, additions and accounting rules, a small formula language, page search, LightGBM, an API with human review, notes in French and English, tests, Docker.</p><p><a href="https://github.com/abdellahelkhamlichi/mizania-financial-report-analyst">Code, protocol and full results</a></p></div></div></section>
+
+<script>{
+const D=/*DATA*/null,$=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pc=(x,d=0)=>(100*x).toFixed(d)+'%',N=x=>Number(x).toLocaleString('en');
+
+/* the checks, as in src/mizania/check */
+const TOTAL=/^(sub)?total|^net(cash|income|earnings|loss|increase|decrease|change|propert|interest|revenue|sales)|^gross|^operating(income|profit|loss|earnings)|before.*tax|^(income|earnings|loss|lossincome|incomeloss)from|^consolidatednet|cash.*endof|cash.*attheend|cash.*end$|^cash(provided|used)|^increase|^decrease|^change/,SUB=/activities$|investing$|financing$/,SUMX=/^total|activities$|investing$|financing$/,EQ=/^total(?!.*liabilities).*(equity|deficit|investment)$/;
+function match(t,a,counts,d,free,single){const u=10**-d;for(const c of counts){const x=a.slice(-c),slack=u*Math.min(1+c/12,2.5)+1e-6;if(c>45||Math.abs(t)<=5*slack||!x.some(v=>v))continue;
+if(c===1){if(single&&Math.abs(x[0]-t)<1e-6)return 1;continue}const sum=x.reduce((p,q)=>p+q,0);if(Math.abs(sum-t)<=slack||free&&Math.abs(2*x[0]-sum-t)<=slack)return c;
+if(free&&c<=4&&Math.abs(t)>50*u)for(let b=0;b<2**(c-1);b++){const y=x.map((v,i)=>i&&(b>>(c-1-i))&1?-v:v);if(!y.some((v,i)=>v&&y.some((w,j)=>j>i&&w===-v))&&Math.abs(y.reduce((p,q)=>p+q,0)-t)<=slack)return c}}return 0}
+function addUp(R,val,free){const ok={},tot=new Set;let open=[];R.forEach((r,i)=>{const v=val(i);if(v==null)return;let used=0;if(!r.k||TOTAL.test(r.k)){let f=0;open.forEach(([,k],p)=>{if(SUB.test(r.k)?tot.has(k):EQ.test(r.k)&&/liabilities/.test(R[k].k))f=p+1});
+const st=[];for(let p=open.length-1;p>=f;p--){const h=open[p][1],b=p?open[p-1][1]:-1;if(!p||tot.has(h)||tot.has(b)||R[h].s!==R[b].s)st.push(open.length-p)}
+used=match(v,open.map(([w,k])=>/^less/.test(R[k].k)?-Math.abs(w):w),st,r.d,free,open.length>0&&SUB.test(r.k)&&!free)}
+if(used){open.slice(-used).forEach(([,k])=>{if(tot.has(k)||!SUMX.test(R[k].k))ok[k]??=r.l||'total'});ok[i]=r.l||'total';tot.add(i);open=open.slice(0,-used)}open.push([v,i])});return ok}
+const RULES=[['Total assets equal liabilities plus equity',['total_assets','liabilities_and_equity'],f=>f.total_assets-f.liabilities_and_equity,1,0],['Total assets equal total liabilities plus total equity',['total_assets','total_liabilities','equity_total'],f=>f.total_assets-f.total_liabilities-f.equity_total,1,1],['Revenue minus cost of revenue gives gross profit',['revenue','cost_of_revenue','gross_profit'],f=>f.revenue-f.cost_of_revenue-f.gross_profit,1,1],["Shareholders' equity plus minority interests gives total equity",['equity_parent','noncontrolling','equity_total'],f=>f.equity_parent+f.noncontrolling-f.equity_total,1,1],['Income before taxes minus tax gives net income',['pretax_income','income_tax','net_income_total'],f=>f.pretax_income-f.income_tax-f.net_income_total,0,1],['The three cash flows add up to the change in cash',['operating_cash_flow','investing_cash_flow','financing_cash_flow','net_change_cash'],f=>f.operating_cash_flow+f.investing_cash_flow+f.financing_cash_flow+(f.fx_effect||0)-f.net_change_cash,0,2],['Opening cash plus the change gives closing cash',['cash_begin','net_change_cash','cash_end'],f=>f.cash_begin+f.net_change_cash-f.cash_end,0,1],['Net income is the same in the income and cash flow statements',['net_income_total','net_income_cash_flow'],f=>f.net_income_total-f.net_income_cash_flow,1,0],['Cash is the same in the balance sheet and the cash flow statement',['cash','cash_end'],f=>f.cash-f.cash_end,0,0]];
+const ORDER=[['current_assets','total_assets'],['cash','current_assets'],['inventories','current_assets'],['receivables','current_assets'],['ppe_net','total_assets'],['current_liabilities','liabilities_and_equity'],['gross_profit','revenue'],['cost_of_revenue','revenue'],['payables','current_liabilities']];
+
+/* the game */
+const G=D.game,S=G.statements,main=S.map(s=>s.years.indexOf(Math.max(...s.years)));let lie=null,tab=0,seen=0,caught=0;
+const val=(s,i)=>lie&&lie.s===s&&lie.i===i?lie.v:S[s].rows[i].v[main[s]];
+function judge(s,i){const ok=addUp(S[s].rows,k=>val(s,k),S[s].key==='income'),F={},place={};S.forEach((t,a)=>t.rows.forEach((r,b)=>r.f.forEach(n=>{const v=val(a,b);if(v!=null){F[n]=G.cost.includes(n)&&n!=='income_tax'?Math.abs(v):v;place[n]=a+'.'+b}})));
+const good=[],bad=[],mine=S[s].rows[i].f;if(ok[i])good.push(ok[i]===S[s].rows[i].l?'It is the sum of the lines above it.':`It adds up to “${ok[i]}”.`);
+for(const [t,need,gap,hard,slack] of RULES){if(!need.some(n=>mine.includes(n))||need.some(n=>!(n in F))||new Set(need.map(n=>place[n])).size<need.length)continue;if(Math.abs(gap(F))<=slack+.01)good.push(t+'.');else if(hard)bad.push('Broken: '+t[0].toLowerCase()+t.slice(1)+'.')}
+for(const [a,b] of ORDER)if((mine.includes(a)||mine.includes(b))&&a in F&&b in F&&Math.abs(F[a])>Math.abs(F[b])*1.001)bad.push(`“${G.names[a]}” cannot be larger than “${G.names[b]}”.`);
+if(mine.includes('equity_total')&&F.equity_total===F.liabilities_and_equity)bad.push('Equity cannot be equal to the whole balance sheet.');
+for(const n of mine)if(n in G.next){if(Math.abs(G.next[n]-F[n])<=.51)good.push('The report of the next year prints the same figure.');else if(!ok[i])bad.push(`The report of the next year prints ${N(G.next[n])}.`)}
+return{good:[...new Set(good)],bad:[...new Set(bad)],ok:good.length>0&&!bad.length}}
+const text=v=>v==null?'':v<0?`(${N(-v)})`:v===0?'—':N(v);
+function sheet(){const t=S[tab],R=t.rows,o=main[tab]?0:1;let sec='',h='';const ok=addUp(R,k=>val(tab,k),t.key==='income');R.forEach((r,i)=>{if(r.s!==sec){sec=r.s;if(sec&&sec.length<46&&!/\d/.test(sec))h+=`<div class="line h"><span>${E(sec)}</span></div>`}
+const l=lie&&lie.s===tab&&lie.i===i;h+=`<div class="line"><span>${E(r.l)}</span><button type="button" class="${l?'lie sel':''}" data-i="${i}" aria-label="${E(r.l)}, ${text(val(tab,i))}, change it">${text(val(tab,i))}</button><span class="o n">${E(r.t[o])}</span></div>`});$('sheet').innerHTML=h;
+$('cap').textContent=`${G.title}, page ${t.page} of ${G.pages}, in millions of dollars. ${Object.keys(ok).length} of the ${R.length} lines are confirmed by an addition.`;
+$('tabs').innerHTML=['Balance sheet','Income','Cash flow'].map((n,k)=>`<button type="button" class="${k===tab?'on':''}" aria-pressed="${k===tab}" data-t="${k}">${n}</button>`).join('')}
+function say(){if(!lie){$('say').innerHTML='<h3>Every figure is as printed.</h3>';$('tally').textContent=seen?`Changes noticed so far: ${caught} of ${seen}.`:'';return}
+const r=S[lie.s].rows[lie.i],j=judge(lie.s,lie.i),keep=lie;lie=null;const was=judge(keep.s,keep.i);lie=keep;const lost=was.good.filter(x=>!j.good.includes(x));
+$('say').innerHTML=`<h3>${E(r.l)}: ${text(r.v[main[lie.s]])} became ${text(lie.v)}. ${j.ok?'<span class="bad">Not noticed.</span>':'Noticed.'}</h3><label for="mine"><span>Try another value</span><input class="n" id="mine" inputmode="numeric" value="${lie.v}"></label><ul>${j.bad.map(x=>`<li class="bad">${E(x)}</li>`).join('')}${lost.map(x=>`<li>No longer true: ${E(x[0].toLowerCase()+x.slice(1))}</li>`).join('')}${j.good.map(x=>`<li>Still true: ${E(x[0].toLowerCase()+x.slice(1))}</li>`).join('')}${j.good.length+j.bad.length+lost.length?'':'<li>Nothing confirmed this line, so it was already waiting for a person.</li>'}</ul>`;
+$('tally').textContent=`Changes noticed so far: ${caught} of ${seen}. In the blind test: ${pc(1-D.second.planted.accepted_off_by_one_apart,1)} of ${N(Object.values(D.second.planted.off_by_one_apart).reduce((a,b)=>a+b.count,0))}, changes of one unit in the last digit left out.`;
+$('mine').onchange=e=>{const v=Number(String(e.target.value).replace(/[^\d.-]/g,''));if(Number.isFinite(v))put(lie.s,lie.i,v)}}
+function put(s,i,v){const was=S[s].rows[i].v[main[s]];if(v===was){lie=null}else{lie={s,i,v};seen++;caught+=!judge(s,i).ok}tab=s;sheet();say()}
+let seed=11;const rnd=n=>(seed=(seed*48271)%2147483647)%n;
+function wrong(s,i){const r=S[s].rows[i],v=r.v[main[s]],o=r.v[main[s]?0:1],d=String(Math.abs(v)).split(''),g=v<0?-1:1,k=rnd(4);if(k===0&&o!=null&&o!==v)return o;if(k===1&&d.length>2){const p=rnd(d.length-1);if(d[p]!==d[p+1]){[d[p],d[p+1]]=[d[p+1],d[p]];return g*Number(d.join(''))}}if(k===2&&d.length>3){d.splice(rnd(d.length),1);return g*Number(d.join(''))}const p=rnd(d.length-1);d[p]=String((+d[p]+1+rnd(8))%10);return g*Number(d.join(''))}
+$('chance').onclick=()=>{for(let n=0;n<60;n++){const s=n<20?tab:rnd(3),i=rnd(S[s].rows.length),v=S[s].rows[i].v[main[s]];if(!v||Math.abs(v)<100)continue;lie=null;if(!judge(s,i).ok)continue;const w=wrong(s,i);if(w!==v&&Number.isFinite(w))return put(s,i,w)}};
+$('undo').onclick=()=>{lie=null;sheet();say()};$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=+b.dataset.t;sheet()}};
+$('sheet').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;if(S[tab].rows[i].v[main[tab]]){lie=null;put(tab,i,wrong(tab,i))}};
+{const i=S[1].rows.findIndex(r=>r.f.includes('cost_of_revenue'));put(1,i,170864)}
+
+/* blind tests */
+const A=D.first,B=D.second,all=x=>Object.values(x).reduce((a,b)=>[a[0]+b.sum,a[1]+b.count],[0,0]),a1=all(A.planted),g1=A.gold,g2=B.gold;
+$('tests').innerHTML=[['','First','Second'],['Reports',A.reports,B.reports],['Three statements found',pc(A.three_statements_found,1),pc(B.three_statements_found,1)],['Figures read right and accepted',pc(g1.right_and_accepted_rate,1),pc(g2.right_and_accepted_rate,1)],['Wrong figures accepted',`${g1.outcomes['SILENT ERROR']} of ${g1.accepted}`,`${g2.outcomes['SILENT ERROR']} of ${g2.accepted}`],['Planted mistakes accepted',pc(a1[0]/a1[1],1),pc(B.planted.accepted_all,1)]].map((r,k)=>k?`<span>${r[0]}</span><b>${r[1]}</b><b>${r[2]}</b>`:`<span></span><span class="c">${r[1]}</span><span class="c">${r[2]}</span>`).join('');
+$('testn').textContent=`Lines 3 and 4 come from figures copied by hand: ${g1.gold_figures} on 16 reports, then ${g2.gold_figures} on 12. With ${g2.outcomes['SILENT ERROR']} errors seen, the true rate of wrong figures accepted could be anywhere between ${pc(g2.silent_error_interval[0],1)} and ${pc(g2.silent_error_interval[1],1)}.`;
+const sl=B.planted.off_by_one_apart['sign lost'];$('fail').textContent=`Goals missed: in the first test, statements found (95% wanted), figures accepted (85% wanted) and planted mistakes (5% wanted). In the second, lost minus signs: ${sl.sum} of ${sl.count} went through, 2% wanted. Two of the 94 files were broken at the source.`;
+
+/* questions */
+const Q=D.questions,right=Q.filter(q=>q.right!==false).length;$('fb').textContent=`${D.score} of 50`;$('rul').textContent=`${D.rules} of them`;
+$('race').innerHTML=[['MIZANIA, right report given',D.score,1],...D.published.map(p=>[p.system,p.right,0])].map(([n,v,k])=>`<span>${E(n)}</span><i style="width:${2*v}%;background:${k?'#fff':'#5fa57f'}"></i><b>${v}</b>`).join('');
+$('pick').innerHTML=Q.map((q,i)=>`<option value="${i}">${E((q.q.match(/(?:[Ww]hat|[Hh]ow much)[^?]*\?/)||[q.q])[0].slice(0,120))}</option>`).join('');
+function show(){const q=Q[+$('pick').value],u=q.u==='percent'?'%':q.u==='days'?' days':q.u==='money'?` ${q.scale} of dollars`:'';$('qq').textContent=q.q;$('ff').textContent=q.f;$('uu').innerHTML=q.used.map(([n,y,t,p])=>`<span>${E(n)} ${y}</span><span class="n">${E(t)}</span><span class="s">p. ${p}</span>`).join('');$('aa').textContent=`Computed: ${N(q.v)}${u}. Published answer: ${q.g}.`}
+$('pick').value=Math.max(0,Q.findIndex(q=>/cash conversion/.test(q.q)));$('pick').onchange=show;show();
+
+/* tiny model */
+const T=D.tiny.reading;$('sieve').innerHTML=[['Claims made',T.claims,''],['Claims that were right',T['claims that are right'],''],['Claims that passed the guard',T.survive,'t'],['Wrong claims that passed',T['survive and wrong'],'r']].map(([n,v,c])=>`<div><span>${n}</span><i style="width:${Math.max(100*v/T.claims,.4)}%;background:var(--${c==='t'?'fill':c==='r'?'red':'grey'})"></i><b>${v}</b></div>`).join('');
+const Z=D.pages.silence,H=D.pages.search;$('sil').textContent=`The guard is strict: ${T['right but refused']} right figures were refused too, because the row was not copied word for word. Asked ${Z.questions} questions that a report cannot answer, MIZANIA gave no figure for ${Z.silent}. When it cannot compute, it shows pages: a right one is among the first five for ${pc(H['text search and statements'].all['5'])} of 150 questions, against ${pc(H['text search alone'].all['5'])} for a plain text search.`;
+
+/* companies */
+const C=D.companies;$('co').innerHTML=Object.keys(C).sort().map(n=>`<option>${E(n)}</option>`).join('');$('co').value='Boeing';let lang='en';
+function firm(){const c=C[$('co').value],el=$('yrs'),w=el.clientWidth||560,h=300,b=26,t=26,rev=c.series.revenue,op=c.series.operating_income,top=Math.max(...rev.filter(x=>x),1)*1.06,low=Math.min(0,...op.filter(x=>x!=null)),y=v=>t+(top-v)/(top-low)*(h-t-b),st=w/c.years.length;let s='';
+c.years.forEach((q,i)=>{const x=i*st+st*.14,k=st*.72;if(rev[i]!=null)s+=`<rect x="${x}" y="${y(rev[i])}" width="${k}" height="${y(0)-y(rev[i])}" fill="var(--grey)"/><text x="${x+k/2}" y="${y(rev[i])-7}" text-anchor="middle" style="fill:var(--ink);font-size:${st<52?12:14}px">${(rev[i]/1000).toFixed(rev[i]<1e5?1:0)}</text>`;
+if(op[i]!=null)s+=`<rect x="${x}" y="${Math.min(y(op[i]),y(0))}" width="${k}" height="${Math.max(2,Math.abs(y(op[i])-y(0)))}" fill="${op[i]<0?'var(--red)':'var(--fill)'}"/>`;s+=`<text x="${x+k/2}" y="${h-4}" text-anchor="middle" style="font-size:${st<52?12:14}px">${st<52?"'"+String(q).slice(2):q}</text>`});el.innerHTML=s;
+$('nt').textContent=c.note[lang];$('nt').lang=lang;document.querySelectorAll('#lg button').forEach(b=>b.className=b.dataset.l===lang?'on':'');const gone=rev.filter(x=>x==null).length+op.filter(x=>x==null).length;$('miss').textContent=`Grey: revenue. ${op.some(x=>x!=null)?'Colour: operating income, red when negative.':'This company does not print an operating income.'} ${gone?'A missing bar is a figure not printed or not confirmed.':''} The text is assembled by rules; every figure comes from the last report of the study.`}
+$('co').onchange=firm;$('lg').onclick=e=>{const b=e.target.closest('[data-l]');if(b){lang=b.dataset.l;firm()}};
+
+/* distress */
+const X=D.distress.test,gb=X['gradient boosting'],al=X["Altman Z''"],lr=X['logistic regression'];$('dh').textContent=`Failures ahead: ${pc(gb.found_in_top_5pct)} found, against ${pc(al.found_in_top_5pct)} for Altman's score`;
+$('dx').textContent=`${N(X.rows)} company years, ${X.failures} failures in the year that followed. The area under the curve goes from ${al.auc.toFixed(2)} to ${gb.auc.toFixed(2)}, a gain between ${X.auc_gain_over_altman[0].toFixed(2)} and ${X.auc_gain_over_altman[2].toFixed(2)}. The model announced ${pc(X.mean_probability,2)} of failures on average; ${pc(X.observed_rate,2)} happened.`;
+$('risk').innerHTML=[["Altman's Z''",al],['Logistic regression',lr],['Boosted trees',gb,'t']].map(([n,v,k])=>`<span>${n}</span><i class="${k||''}" style="width:${100*v.found_in_top_5pct}%"></i><b>${pc(v.found_in_top_5pct)}</b>`).join('');
+const I=Object.values(D.distress.identities)[0];$('rep').textContent=`The file, with 78,682 company years, has columns without names, and the decimal point is lost in every amount that had three decimals. As published, revenue minus cost gives gross profit on ${pc(I['as published'])} of the rows. Once repaired, on ${pc(I.repaired)}.`;
+$('pg').textContent=D.pge;
+
+/* forecast */
+const F=D.forecast;$('fc').textContent=D.fctext;$('fore').innerHTML=Object.entries(F.test).map(([n,v])=>[n[0].toUpperCase()+n.slice(1),v.mean_error_log]).map(([n,v],i,a)=>`<span>${E(n)}</span><i style="width:${100*v/Math.max(...a.map(x=>x[1]))}%;background:${i===a.length-1?'#fff':'#5fa57f'}"></i><b>${pc(v,1)}</b>`).join('');
+
+/* Morocco */
+const M={};D.morocco.forEach(r=>(M[r.f]??={})[r.c]=r);const cs=['Cosumar','Maroc Telecom','OCP'];$('ma').innerHTML='<tr><th></th>'+cs.map(c=>`<th>${c}</th>`).join('')+'</tr>'+Object.entries(M).map(([f,r])=>`<tr><td lang="fr">${E(f)}</td>${cs.map(c=>r[c]?`<td class="n">${E(r[c].t)}${r[c].ok?'':' <b style="color:var(--red)">?</b>'}</td>`:'<td class="s">not read</td>').join('')}</tr>`).join('');
+
+firm();const ro=new ResizeObserver(firm);ro.observe($('yrs'));
+}</script></body></html>

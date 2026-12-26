@@ -3,23 +3,23 @@
  "pages": 24562,
  "companies": 16,
  "three_statements_found": 1.0,
- "figures": 11220,
- "figures_main_year": 4359,
- "accepted_share": 0.981417756366139,
+ "figures": 11385,
+ "figures_main_year": 4422,
+ "accepted_share": 0.9828132066938037,
  "contradictions": {
-  "pairs": 5650,
-  "different": 430
+  "pairs": 5748,
+  "different": 436
  },
  "planted": {
-  "all": 7728,
-  "accepted_all": 0.015010351966873706,
-  "off_by_one_apart": 7636,
-  "accepted_off_by_one_apart": 0.004321634363541121,
+  "all": 7730,
+  "accepted_all": 0.015653298835705046,
+  "off_by_one_apart": 7640,
+  "accepted_off_by_one_apart": 0.005366492146596858,
   "by_kind": {
    "a digit lost": {
-    "mean": 0.0014,
-    "sum": 2,
-    "count": 1436
+    "mean": 0.0021,
+    "sum": 3,
+    "count": 1440
    },
    "one wrong digit": {
     "mean": 0.0092,
@@ -27,24 +27,24 @@
     "count": 1408
    },
    "sign lost": {
-    "mean": 0.0488,
-    "sum": 8,
+    "mean": 0.0549,
+    "sum": 9,
     "count": 164
    },
    "the other year": {
-    "mean": 0.0027,
-    "sum": 4,
-    "count": 1479
+    "mean": 0.002,
+    "sum": 3,
+    "count": 1475
    },
    "the row below": {
-    "mean": 0.0035,
-    "sum": 5,
+    "mean": 0.0063,
+    "sum": 9,
     "count": 1433
    },
    "two digits swapped": {
-    "mean": 0.0007,
-    "sum": 1,
-    "count": 1468
+    "mean": 0.0027,
+    "sum": 4,
+    "count": 1472
    },
    "unit of the page": {
     "mean": 0.0,
@@ -54,12 +54,10 @@
   }
  },
  "doubts": {
-  "another report gives a different figure": 25,
-  "no witness": 22,
+  "another report gives a different figure": 27,
+  "no witness": 23,
   "another line has the same kind of name and another figure": 13,
   "fails: Shareholders' equity plus minority interests gives total equity": 9,
-  "the unit of this statement is not the one of the others": 4,
-  "there are minority interests, but the shareholders' part of net income was not found": 4,
   "fails: Revenue minus cost of revenue gives gross profit": 3,
   "moved more than 20 times in one year": 1
  }

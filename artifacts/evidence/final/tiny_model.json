@@ -1,0 +1,22 @@
+{
+ "model": "SmolLM2-135M-Instruct (Q4)",
+ "reading": {
+  "claims": 388,
+  "claims that are right": 10,
+  "survive": 3,
+  "survive and wrong": 0,
+  "right but refused": 7,
+  "why refused": {
+   "not a figure": 214,
+   "no such row in this statement": 108,
+   "the row does not show this figure for this year": 63
+  }
+ },
+ "questions": {
+  "questions": 50,
+  "not a formula": 48,
+  "without the guard: right": 0,
+  "without the guard: wrong": 2,
+  "stopped by the guard": 2
+ }
+}

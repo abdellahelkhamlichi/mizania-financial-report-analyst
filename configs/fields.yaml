@@ -133,7 +133,7 @@ balance:
     names: {en: Retained earnings, fr: Réserves et résultats accumulés}
     patterns:
       - ^retained(earnings|deficit)(accumulateddeficit|deficit|loss)?.*$|^(reinvested|accumulated)(earnings|deficit)$|^earningsreinvested(inthebusiness)?$|^accumulated(deficit|earnings)(retainedearnings)?.*$|^accumulateddeficitretained.*$
-      - ^reserves(consolidees)?$|^autresreserves$|^resultatsaccumules$
+      - ^reserves(consolidees)?(part(d[ue])?groupe)?$|^autresreserves$|^resultatsaccumules$
     not: comprehensive
   equity_parent:
     names: {en: Shareholders' equity, fr: Capitaux propres part du groupe}

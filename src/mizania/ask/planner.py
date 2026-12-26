@@ -61,7 +61,8 @@ WORDS: list[tuple[str, str]] = [
     (r"cashandcashequivalents|tresorerie", "cash"),
 ]
 YEARS = re.compile(r"(?:FY|\b)(20\d\d)\b")
-BEYOND = re.compile(r"\b(will|forecast|predict|expect|next year|should i|buy|sell|target price|pr[ée]vision|acheter|vendre|prochaine)\b", re.I)
+BEYOND = re.compile(r"\b(will|forecast|predict|expect|next year|should i|buy|sell|target price|pr[ée]vision|acheter|vendre|prochaine|"
+                    r"compared? (?:with|to)|versus|vs\.?|than its|compar[ée]e? (?:avec|[àa]))\b", re.I)
 
 
 @dataclass(frozen=True)
@@ -73,6 +74,7 @@ class Plan:
 
 def recognise(question: str, latest: int | None = None) -> Plan | None:
     """Known ratios and lines, by their names. None when the question is about something else: better no answer than a wrong one."""
+    question = re.sub(r"\bBest Buy\b", "the company", re.sub(r"\bAR\b", "accounts receivable", question))
     if BEYOND.search(question):
         return None
     asked = squash(question.split("defined as")[0]) if "defined as" in question else squash(question)

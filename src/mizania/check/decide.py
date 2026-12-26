@@ -19,6 +19,7 @@ class Verdict:
     witnesses: list[str] = field(default_factory=list)
     doubts: list[str] = field(default_factory=list)
     restated: float | None = None   # value given by a later report, when it changed the past
+    reviewed: dict | None = None    # decision of a person: value, name, date
 
     @property
     def accepted(self) -> bool:

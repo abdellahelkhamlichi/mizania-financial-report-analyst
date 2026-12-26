@@ -1,0 +1,8 @@
+system,right,wrong,refused,questions
+"GPT-4 Turbo, no document",0,0,50,50
+"GPT-4 Turbo, search in all reports",6,5,39,50
+"GPT-4 Turbo, search in the right report",23,1,26,50
+"GPT-4 Turbo, whole report given",46,3,1,50
+"GPT-4 Turbo, right pages given",45,5,0,50
+"Claude 2, whole report given",38,10,2,50
+"Llama 2, search in the right report",13,37,0,50

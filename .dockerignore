@@ -1,0 +1,7 @@
+.git
+data/raw
+artifacts/evidence
+artifacts/recorded
+tests
+site
+**/__pycache__

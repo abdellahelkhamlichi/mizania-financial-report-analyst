@@ -119,7 +119,8 @@ def measure(y: np.ndarray, risk: np.ndarray) -> dict:
 
     order = np.argsort(-risk)
     top = order[: max(1, len(order) // 20)]
-    return {"auc": float(roc_auc_score(y, risk)), "average_precision": float(average_precision_score(y, risk)), "found_in_top_5pct": float(y[top].sum() / y.sum())}
+    return {"auc": float(roc_auc_score(y, risk)), "average_precision": float(average_precision_score(y, risk)), 
+            "found_in_top_5pct": float(y[top].sum() / y.sum())}
 
 
 def study(test: bool = True) -> dict:

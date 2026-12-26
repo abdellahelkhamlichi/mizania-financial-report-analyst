@@ -13,8 +13,8 @@ from mizania.documents.table import Row, Table
 TOTAL = re.compile(
     r"^(sub)?total|^net(cash|income|earnings|loss|increase|decrease|change|propert|interest|revenue|sales)|^gross|^operating(income|profit|loss|earnings)|"
     r"before.*tax|^(income|earnings|loss|lossincome|incomeloss)from|^consolidatednet|cash.*endof|cash.*attheend|cash.*end$|^cash(provided|used)|"
-    r"^flux|^resultat|^soustotal|^marge|^variation.*tresorerie|^capitauxpropres|^actifs?|^passifs?|^tresorerie.*(cloture|fin)|^increase|^decrease|^change")
-SUBTOTAL = re.compile(r"activities$|investing$|financing$|activites?.*$")
+    r"^flux|^resultat|^ebitda|^soustotal|^marge|^variation.*tresorerie|^capitauxpropres|^actifs?|^passifs?|^tresorerie.*(cloture|fin)|^increase|^decrease|^change")
+SUBTOTAL = re.compile(r"activities$|investing$|financing$|activites?.*$|^(total)?flux")
 SUM_EXPECTED = re.compile(r"^total|activities$|investing$|financing$|activites?.*$")
 EQUITY = re.compile(r"^total(?!.*liabilities).*(equity|deficit|investment)$|^(total)?capitauxpropres(?!.*passif)")
 DETAIL = re.compile(r"^\s*[-–•]\s*\w|^(?:dont|of which|o/w)\b", re.I)

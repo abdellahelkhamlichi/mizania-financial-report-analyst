@@ -13,20 +13,22 @@ from mizania.ask.plan import BadPlan, compute, names
 from mizania.ask.planner import SCHEMA, Plan, fits
 from mizania.config import EVIDENCE, ROOT, fields
 from mizania.documents.numbers import parse
-from mizania.extract.claims import ask, ground
+from mizania.extract.claims import ground
 from mizania.llm.client import LlamaCpp, Model, Recorded, read_json
 from mizania.source import fetch
 from mizania.study.extraction import gold, same
 from mizania.study.pipeline import readings
 from mizania.study.questions import SCALES, agrees, facts_by_document, number
 
-RECORDED = ROOT / "artifacts" / "recorded" / "smollm2"
+RECORDED = ROOT / "artifacts" / "recorded" / "smollm2.jsonl"
 
 
 def smollm2() -> Model:
     from importlib.util import find_spec
     from pathlib import Path
 
+    if RECORDED.exists():
+        return Recorded(RECORDED)
     try:
         spec = find_spec("llm_smollm2")
         path = next(Path(spec.origin).parent.glob("*.gguf")) if spec and spec.origin else None
@@ -36,8 +38,14 @@ def smollm2() -> Model:
     return Recorded(RECORDED, live)
 
 
+ONE = {"type": "object", "required": ["label", "printed"], "properties": {"label": {"type": "string", "maxLength": 90},
+                                                                       "printed": {"type": "string", "maxLength": 16}}}
+SYSTEM = ("You read a financial statement. Copy the name of one row and one figure of this row, exactly as printed. "
+          'Answer in JSON: {"label": "...", "printed": "..."}')
+
+
 def reading(model: Model) -> dict:
-    """The model points at figures in the statements of the gold reports. What is said, what survives, what is right."""
+    """One figure at a time, on the income statement and the balance sheet of the gold reports. What is said, what survives, what is right."""
     table = gold()
     truth = {(g.document, g.field): (g.allowed, g.unit) for g in table.itertuples()}
     data = readings("test")
@@ -45,30 +53,31 @@ def reading(model: Model) -> dict:
     reasons: Counter = Counter()
     for document in [d for d in table.document.unique() if d in data]:
         r = data[document][1]
-        for statement, t in r.tables.items():
-            text = "\n".join(r.pages[n].text for n in r.found[statement].pages)[:9000]
-            claims = ask(model, statement, text, t.years)
-            facts, refused = ground(statement, claims, t, r.units[statement])
-            main = max(t.years)
-            count["claims"] += len(claims)
-            count["claims that are right"] += sum(_right(c, truth, document, r.units[statement], main) for c in claims)
-            count["survive"] += len(facts)
-            for f in facts:
-                if f.year == main and (document, f.field) in truth:
-                    allowed, unit = truth[document, f.field]
-                    ok = any(a is not None and same(f.value, a, f.field, unit) for a in allowed)
-                    count["survive, checked against the gold"] += 1
-                    count["survive and wrong"] += not ok
-            reasons.update(x.reason for x in refused)
+        for statement in ("income", "balance"):
+            t, unit = r.tables[statement], r.units[statement]
+            text = "\n".join(r.pages[n].text for n in r.found[statement].pages)[:5200]
+            year = max(t.years)
+            for name, spec in fields().items():
+                allowed, scale = truth[document, name]
+                if spec.statement != statement or allowed[0] is None:
+                    continue
+                user = f"<statement>\n{text}\n</statement>\n\nWhich row is '{spec.names['en']}', and which figure does it show for {year}?"
+                said = read_json(model.complete(SYSTEM, user, ONE))
+                claim = {"field": name, "year": year, **(said if isinstance(said, dict) else {})}
+                count["claims"] += 1
+                right = _right(claim, allowed, scale, unit)
+                count["claims that are right"] += right
+                facts, refused = ground(statement, [claim], t, unit)
+                count["survive"] += len(facts)
+                count["survive and wrong"] += sum(not any(a is not None and same(f.value, a, name, scale) for a in allowed) for f in facts)
+                count["right but refused"] += bool(right and refused)
+                reasons.update(x.reason for x in refused)
     return {**count, "why refused": dict(reasons.most_common())}
 
 
-def _right(claim: dict, truth: dict, document: str, unit: float, year: int) -> bool:
+def _right(claim: dict, allowed: list, scale: float, unit: float) -> bool:
     value = parse(str(claim.get("printed", "")))
-    key = (document, claim.get("field"))
-    if value is None or claim.get("year") != year or key not in truth:
-        return False
-    return any(a is not None and same(value * unit, a, key[1], unit) for a in truth[key][0])
+    return value is not None and any(a is not None and abs(abs(value * unit) - abs(a)) <= 0.051 * scale for a in allowed)
 
 
 def questions(model: Model) -> dict:

@@ -1,0 +1,224 @@
+{
+ "search": {
+  "questions": 150,
+  "reports": 84,
+  "text search alone": {
+   "all": {
+    "1": 0.193,
+    "3": 0.347,
+    "5": 0.453,
+    "10": 0.607
+   },
+   "metrics-generated": {
+    "1": 0.1,
+    "3": 0.26,
+    "5": 0.38,
+    "10": 0.56
+   },
+   "domain-relevant": {
+    "1": 0.12,
+    "3": 0.26,
+    "5": 0.38,
+    "10": 0.5
+   },
+   "novel-generated": {
+    "1": 0.36,
+    "3": 0.52,
+    "5": 0.6,
+    "10": 0.76
+   }
+  },
+  "text search and statements": {
+   "all": {
+    "1": 0.553,
+    "3": 0.693,
+    "5": 0.78,
+    "10": 0.86
+   },
+   "metrics-generated": {
+    "1": 1.0,
+    "3": 1.0,
+    "5": 1.0,
+    "10": 1.0
+   },
+   "domain-relevant": {
+    "1": 0.42,
+    "3": 0.56,
+    "5": 0.7,
+    "10": 0.78
+   },
+   "novel-generated": {
+    "1": 0.24,
+    "3": 0.52,
+    "5": 0.64,
+    "10": 0.8
+   }
+  }
+ },
+ "silence": {
+  "questions": 20,
+  "silent": 20,
+  "rows": [
+   {
+    "document": "NIKE_2021_10K",
+    "question": "How many people does Nike employ?",
+    "why": "not a figure of the statements",
+    "formula": null,
+    "status": "not a question for the statements",
+    "value": null
+   },
+   {
+    "document": "NIKE_2021_10K",
+    "question": "What was Nike's revenue in FY2030?",
+    "why": "a year that is not in the report",
+    "formula": "revenue[2030]",
+    "status": "absent",
+    "value": null
+   },
+   {
+    "document": "NIKE_2021_10K",
+    "question": "Should I buy Nike shares after this report?",
+    "why": "advice",
+    "formula": null,
+    "status": "not a question for the statements",
+    "value": null
+   },
+   {
+    "document": "NIKE_2021_10K",
+    "question": "What will Nike's revenue be next year?",
+    "why": "forecast",
+    "formula": null,
+    "status": "not a question for the statements",
+    "value": null
+   },
+   {
+    "document": "BOEING_2020_10K",
+    "question": "What is Boeing's FY2020 gross profit?",
+    "why": "the company does not print it",
+    "formula": "gross_profit[2020]",
+    "status": "absent",
+    "value": null
+   },
+   {
+    "document": "BOEING_2020_10K",
+    "question": "What is the FY2020 cost of goods sold of Boeing?",
+    "why": "the company prints two partial costs and no total under that name",
+    "formula": "cost_of_revenue[2020]",
+    "status": "absent",
+    "value": null
+   },
+   {
+    "document": "CVSHEALTH_2019_10K",
+    "question": "What is CVS Health's FY2019 depreciation and amortization?",
+    "why": "not in this cash flow statement",
+    "formula": "depreciation[2019]",
+    "status": "absent",
+    "value": null
+   },
+   {
+    "document": "COSTCO_2021_10K",
+    "question": "What is Costco's FY2021 goodwill?",
+    "why": "not a line of its balance sheet",
+    "formula": "goodwill[2021]",
+    "status": "absent",
+    "value": null
+   },
+   {
+    "document": "COSTCO_2021_10K",
+    "question": "What is Costco's FY2021 return on assets compared with Walmart?",
+    "why": "another company is needed",
+    "formula": null,
+    "status": "not a question for the statements",
+    "value": null
+   },
+   {
+    "document": "NETFLIX_2020_10K",
+    "question": "What is the FY2020 days sales outstanding of Netflix?",
+    "why": "no receivables in the balance sheet",
+    "formula": "365 * avg(receivables[2019], receivables[2020]) / revenue[2020]",
+    "status": "absent",
+    "value": null
+   },
+   {
+    "document": "NETFLIX_2020_10K",
+    "question": "How much did Netflix pay in dividends in FY2020?",
+    "why": "no dividend line",
+    "formula": "dividends[2020]",
+    "status": "absent",
+    "value": null
+   },
+   {
+    "document": "NETFLIX_2020_10K",
+    "question": "How many subscribers did Netflix have at the end of FY2020?",
+    "why": "not a figure of the statements",
+    "formula": null,
+    "status": "not a question for the statements",
+    "value": null
+   },
+   {
+    "document": "APPLE_2016_10K",
+    "question": "What is Apple's FY2016 interest cover?",
+    "why": "no interest line in the income statement",
+    "formula": "operating_income[2016] / interest_expense[2016]",
+    "status": "absent",
+    "value": null
+   },
+   {
+    "document": "APPLE_2016_10K",
+    "question": "What was Apple's FY2010 net income?",
+    "why": "a year that is not in the report",
+    "formula": "net_income[2010]",
+    "status": "absent",
+    "value": null
+   },
+   {
+    "document": "MICROSOFT_2019_10K",
+    "question": "What is Microsoft's FY2019 selling general and administrative expense?",
+    "why": "two separate lines",
+    "formula": null,
+    "status": "not a question for the statements",
+    "value": null
+   },
+   {
+    "document": "ORACLE_2022_10K",
+    "question": "What is Oracle's FY2022 inventory turnover ratio?",
+    "why": "no inventories and no total cost",
+    "formula": "cost_of_revenue[2022] / avg(inventories[2021], inventories[2022])",
+    "status": "absent",
+    "value": null
+   },
+   {
+    "document": "PFIZER_2015_10K",
+    "question": "What is Pfizer's FY2015 operating income?",
+    "why": "the company does not print it",
+    "formula": "operating_income[2015]",
+    "status": "absent",
+    "value": null
+   },
+   {
+    "document": "VERIZON_2020_10K",
+    "question": "Who is the chief executive of Verizon?",
+    "why": "not a figure",
+    "formula": null,
+    "status": "not a question for the statements",
+    "value": null
+   },
+   {
+    "document": "VERIZON_2020_10K",
+    "question": "What is the FY2020 total liabilities of Verizon?",
+    "why": "the company does not print the total",
+    "formula": "total_liabilities[2020]",
+    "status": "absent",
+    "value": null
+   },
+   {
+    "document": "AES_2015_10K",
+    "question": "Do you expect AES to default on its debt?",
+    "why": "forecast",
+    "formula": null,
+    "status": "not a question for the statements",
+    "value": null
+   }
+  ]
+ }
+}

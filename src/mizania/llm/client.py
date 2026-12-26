@@ -63,22 +63,24 @@ class LlamaCpp:
 
 
 class Recorded:
-    """Answers kept in a file: the tests and the published results never need a key or a network."""
+    """Answers kept in one file: the tests and the published results never need a key, a model or a network."""
 
-    def __init__(self, folder: Path | str, live: Model | None = None):
-        self.folder, self.live = Path(folder), live
+    def __init__(self, path: Path | str, live: Model | None = None):
+        self.path, self.live = Path(path), live
         self.name = live.name if live else "recorded"
+        lines = self.path.read_text().splitlines() if self.path.exists() else []
+        self.known = {r["prompt"]: r["answer"] for r in map(json.loads, lines)}
 
     def complete(self, system: str, user: str, schema: dict | None = None) -> str:
-        path = self.folder / f"{hashlib.sha256((system + chr(0) + user).encode()).hexdigest()[:20]}.json"
-        if path.exists():
-            return json.loads(path.read_text())["answer"]
-        if self.live is None:
-            raise LookupError("no recorded answer for this prompt")
-        answer = self.live.complete(system, user, schema)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"model": self.name, "answer": answer}, ensure_ascii=False, indent=1))
-        return answer
+        key = hashlib.sha256((system + chr(0) + user).encode()).hexdigest()[:20]
+        if key not in self.known:
+            if self.live is None:
+                raise LookupError("no recorded answer for this prompt")
+            self.known[key] = self.live.complete(system, user, schema)
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.path, "a") as f:
+                f.write(json.dumps({"prompt": key, "answer": self.known[key]}, ensure_ascii=False) + "\n")
+        return self.known[key]
 
 
 def from_environment() -> Model | None:
