@@ -43,7 +43,7 @@ def game() -> dict:
         t = reading.tables[key]
         rows = [{"l": r.label, "s": r.section, "k": r.key, "d": decimals(r), "f": [n for n in where.get((r.page, r.label), []) if fields()[n].statement == key],
                  "v": [r.cells[y].value if y in r.cells else None for y in t.years], "t": [r.cells[y].text if y in r.cells else "" for y in t.years]}
-                for r in t.rows]
+                for r in t.rows if r.label or len(r.cells) == len(t.years)]          # not the page number
         statements.append({"key": key, "page": reading.found[key].pages[0], "years": t.years, "rows": rows})
     later = {f.field: f.value / reading.units["balance"] for f in following.facts if f.year == max(reading.tables["balance"].years)}
     out = {"title": title, "statements": statements, "next": later, "pages": data[document][0],

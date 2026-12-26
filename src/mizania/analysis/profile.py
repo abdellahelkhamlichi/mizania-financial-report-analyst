@@ -41,13 +41,22 @@ def at(formula: str, year: int) -> str:
     return formula.replace("[Y]", f"[{year}]").replace("[P]", f"[{year - 1}]")
 
 
+POSITIVE = {"roe": "avg(equity_parent[P], equity_parent[Y])", "debt_ebitda": EBITDA, "payout": "net_income[Y]"}
+
+
+def _means_something(name: str, year: int, facts: Facts) -> bool:
+    """A loss divided by a negative equity gives a fine-looking return. Such a ratio is not shown."""
+    below = compute(at(POSITIVE[name], year), facts) if name in POSITIVE else None
+    return below is None or (below.value or 0) > 0
+
+
 def ratios(facts: Facts) -> dict[str, dict[int, Answer]]:
     """Every ratio for every year where its figures exist."""
     years = sorted({y for _, y in facts})
     out: dict[str, dict[int, Answer]] = {}
     for name, (_, formula, unit) in METRICS.items():
         answers = {y: compute(at(formula, y), facts, unit) for y in years}
-        kept = {y: a for y, a in answers.items() if a.value is not None}
+        kept = {y: a for y, a in answers.items() if a.value is not None and _means_something(name, y, facts)}
         if kept:
             out[name] = kept
     return out

@@ -17,17 +17,17 @@ HOLE = re.compile(r"\{\{([a-z_]+)\}\}")
 TEXT = {
     "size": {"en": "In {{year}}, the company sold for {{revenue}}, {{growth_word}} {{growth}} from the year before.",
              "fr": "En {{year}}, l'entreprise a vendu pour {{revenue}}, {{growth_word}} {{growth}} par rapport à l'année d'avant."},
-    "margin": {"en": "It kept {{operating_margin}} of its sales as operating income, against {{operating_margin_before}} one year earlier.",
-               "fr": "Elle a gardé {{operating_margin}} de ses ventes en résultat opérationnel, contre {{operating_margin_before}} un an plus tôt."},
-    "net": {"en": "Net income reached {{net_income}}, and operations brought {{operating_cash_flow}} in cash.",
-            "fr": "Le résultat net atteint {{net_income}} et l'exploitation a rapporté {{operating_cash_flow}} de trésorerie."},
+    "margin": {"en": "Operating income is {{operating_margin}} of sales, against {{operating_margin_before}} one year earlier.",
+               "fr": "Le résultat opérationnel représente {{operating_margin}} des ventes, contre {{operating_margin_before}} un an plus tôt."},
+    "net": {"en": "Net income is {{net_income}}, and cash from operations {{operating_cash_flow}}.",
+            "fr": "Le résultat net est de {{net_income}} et la trésorerie d'exploitation de {{operating_cash_flow}}."},
     "gap": {"en": "Cash from operations is lower than net income: profits are not all collected yet.",
             "fr": "La trésorerie d'exploitation est inférieure au résultat net : les bénéfices ne sont pas tous encaissés."},
     "liquidity": {"en": "Short-term assets cover short-term debts {{current_ratio}} times.",
                   "fr": "L'actif à court terme couvre {{current_ratio}} fois les dettes à court terme."},
     "tight": {"en": "This is below one: the company relies on its suppliers, its cash inflows or its banks to pay what falls due.",
               "fr": "C'est moins de un : l'entreprise compte sur ses fournisseurs, ses encaissements ou ses banques pour payer ce qui arrive à échéance."},
-    "invest": {"en": "After {{capex}} of investment, {{fcf}} of cash is left.", "fr": "Après {{capex}} d'investissements, il reste {{fcf}} de trésorerie."},
+    "invest": {"en": "After {{capex}} of investment, free cash flow is {{fcf}}.", "fr": "Après {{capex}} d'investissements, le flux de trésorerie disponible est de {{fcf}}."},
     "safe": {"en": "Altman's Z'' is {{z}}, in the safe zone.", "fr": "Le score Z'' d'Altman est de {{z}}, dans la zone sûre."},
     "grey": {"en": "Altman's Z'' is {{z}}, in the grey zone: neither safe nor in danger.",
              "fr": "Le score Z'' d'Altman est de {{z}}, dans la zone grise : ni sûre, ni en danger."},
@@ -35,8 +35,8 @@ TEXT = {
                      "well, so read it with the rest.",
                "fr": "Le score Z'' d'Altman est de {{z}}, sous son seuil d'alerte. Ce score sonne souvent pour des services publics, des télécoms ou des "
                      "compagnies aériennes en bonne santé : à lire avec le reste."},
-    "review": {"en": "{{waiting}} figures wait for a person and are not used without a mark.",
-               "fr": "{{waiting}} chiffres attendent une personne et ne sont pas utilisés sans être signalés."},
+    "review": {"en": "In this report, {{waiting}} figures of the year still wait for a person.",
+               "fr": "Dans ce rapport, {{waiting}} chiffres de l'année attendent encore une personne."},
 }
 UP = {"en": ("up", "down"), "fr": ("en hausse de", "en baisse de")}
 
@@ -57,6 +57,8 @@ def money(value: float, lang: str, currency: str = "") -> str:
     text = f"{value / scale:,.1f}"
     if lang == "fr":
         text = text.replace(",", "\u202f").replace(".", ",")
+        if size / scale < 2:                                         # 1,3 milliard, 2,1 milliards
+            word = {"fr": word["fr"][:-1]}
     return f"{text} {word[lang]}{' ' + currency if currency else ''}"
 
 
@@ -77,7 +79,8 @@ def build(facts: Facts, lang: str = "en", currency: str = "") -> Note | None:
     values, sources, chosen = {"year": str(year)}, {}, []
 
     def put(hole: str, value: float, unit: str, used) -> None:
-        values[hole] = money(value, lang, currency) if unit == "money" else shown(value, unit, lang)
+        doubt = {"en": " (to check)", "fr": " (à vérifier)"}[lang] if any(not v.accepted for v in used) else ""
+        values[hole] = (money(value, lang, currency) if unit == "money" else shown(value, unit, lang)) + doubt
         sources[hole] = list(used)
 
     for name in ("revenue", "net_income", "operating_cash_flow", "capex"):
