@@ -1,6 +1,6 @@
 # MIZANIA
 
-[Français](README.fr.md) · [Results](docs/results.md) · [Protocol](docs/protocol.md)
+**[Interactive page](https://abdellahelkhamlichi.github.io/mizania-financial-report-analyst/)** · [Français](README.fr.md) · [Results](docs/results.md) · [Protocol](docs/protocol.md)
 
 Reads annual reports (PDF), checks every figure, answers questions, and says which figures a person should look at.
 

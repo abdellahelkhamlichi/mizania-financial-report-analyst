@@ -70,7 +70,7 @@ Written after the first one, and committed with the corrected version before any
 
 ## Why
 
-The first test (`artifacts/evidence/first_test`, version `freeze-1`) found real defects: the cash flow statement of Microsoft and the balance
+The first test (`artifacts/evidence/first_test`, commit `dd3b9e7`) found real defects: the cash flow statement of Microsoft and the balance
 sheet of American Water Works were never found, two rows were taken for another one, some costs kept the minus sign they are printed with, and
 19% of the figures with one wrong digit were still accepted. The program was corrected with the design **and** test companies in view.
 Whatever it now scores on them is not a blind result. Only reports that nobody has looked at can say if the corrections are real.

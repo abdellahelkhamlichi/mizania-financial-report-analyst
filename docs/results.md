@@ -4,7 +4,7 @@ Written by `mizania docs` from the files in `artifacts/evidence`. Nothing here i
 
 ## 1. Two blind tests
 
-| Measure | Goal, written before | First test (freeze-1) | Second test (freeze-2) |
+| Measure | Goal, written before | First test (commit dd3b9e7) | Second test (commit a21cfef) |
 |---|---|---|---|
 | Three statements found | 95% or more | 87.5% | 95.7% |
 | Figures accepted, of those read | 90% or more | 93.9% | 95.2% |

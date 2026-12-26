@@ -74,7 +74,7 @@ Written by `mizania docs` from the files in `artifacts/evidence`. Nothing here i
 
 ## 1. Two blind tests
 
-{table(goals, ["Measure", "Goal, written before", "First test (freeze-1)", "Second test (freeze-2)"])}
+{table(goals, ["Measure", "Goal, written before", "First test (commit dd3b9e7)", "Second test (commit a21cfef)"])}
 
 The first test missed three goals: statements found, figures read right and accepted, and planted mistakes (section 2, 5% wanted). All the cash flow statements of Microsoft and all the balance
 sheets of American Water Works were missed.

@@ -19,7 +19,7 @@ jobs:
         run: |
           python -c "from mizania.source import _get, pdf_path, reports, settings; r = next(x for x in reports() if x['document'] == 'COSTCO_2021_10K'); s = settings()['sources'][r['source']]; _get(f\"{s['base_url']}/{s['commit']}/{r['path']}\", pdf_path(r['document']), r['sha256'])"
           mizania read data/raw/pdf/COSTCO_2021_10K.pdf --year 2021 | tee read.txt
-          grep -E "ok +total_assets +\\\$59,268" read.txt
+          grep -E "ok +total_assets +59,268" read.txt
   docker:
     runs-on: ubuntu-latest
     steps:

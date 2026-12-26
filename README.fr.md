@@ -1,6 +1,6 @@
 # MIZANIA
 
-[English](README.md) · [Résultats](docs/results.md) · [Protocole](docs/protocol.md)
+**[Page interactive](https://abdellahelkhamlichi.github.io/mizania-financial-report-analyst/)** · [English](README.md) · [Résultats](docs/results.md) · [Protocole](docs/protocol.md)
 
 Lit des rapports annuels (PDF), contrôle chaque chiffre, répond aux questions et dit quels chiffres une personne doit regarder.
 
